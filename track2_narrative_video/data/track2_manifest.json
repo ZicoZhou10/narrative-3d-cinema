@@ -582,20 +582,22 @@
   },
   "dataset_version": "2.2",
   "dataset_breakdown": {
-    "sft_distillation": 16,
-    "agentic_multiturn_rsi": 9,
-    "dpo_rlvr_preference": 9,
-    "rlvr_episode": 6
+    "r1_legacy": 3,
+    "sft_distillation": 9,
+    "agentic_multiturn_rsi": 6,
+    "dpo_rlvr_preference": 8,
+    "rlvr_episode": 3
   },
   "hygiene_verified": {
     "pass": true,
     "record_count": 29,
     "bytes": 6442238,
     "paradigm_counts": {
-      "sft_distillation": 16,
-      "agentic_multiturn_rsi": 9,
-      "dpo_rlvr_preference": 9,
-      "rlvr_episode": 6
+      "r1_legacy": 3,
+      "sft_distillation": 9,
+      "agentic_multiturn_rsi": 6,
+      "dpo_rlvr_preference": 8,
+      "rlvr_episode": 3
     },
     "disallowed_urls": 0,
     "base64_js_leaks": 0
