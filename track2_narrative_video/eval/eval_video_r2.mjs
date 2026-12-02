@@ -85,6 +85,12 @@ async function findBrowser() {
     'C:/Program Files/Google/Chrome/Application/chrome.exe',
     'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
     'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+    '/usr/bin/google-chrome',
+    '/usr/bin/google-chrome-stable',
+    '/usr/bin/chromium',
+    '/usr/bin/chromium-browser',
   ].filter(Boolean);
   for (const p of cands) {
     try {
@@ -92,7 +98,7 @@ async function findBrowser() {
       return p;
     } catch {}
   }
-  throw new Error('Chrome/Edge not found.');
+  throw new Error('Chrome/Edge not found. Install Chrome/Edge or set CHROME_PATH.');
 }
 
 async function startStaticServer(rootDir) {

@@ -62,6 +62,8 @@ narrative-3d-cinema/
 
 ## Reproduction Commands
 
+> Prerequisites: Python 3.10+ (`pip install -r requirements.txt`), plus `Node.js 22+` and local Chrome/Edge (or `CHROME_PATH`) for headless browser evaluation and 1080p60 rendering.
+
 ```bash
 # 1. Recompile interactive build from Storyboard-IR v2 (--standalone works offline via file:///)
 python track2_narrative_video/pipeline/cinema_compiler_v2.py \

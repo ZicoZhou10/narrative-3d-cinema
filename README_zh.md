@@ -41,6 +41,8 @@
 
 ## 复现命令
 
+> 环境依赖：Python 3.10+（`pip install -r requirements.txt`），无头浏览器评测与 1080p60 渲染另需 `Node.js 22+` 与本地 Chrome/Edge（或设置 `CHROME_PATH`）。
+
 ```bash
 # 1. 从 Story IR 重新编译旗舰交互页（--standalone 可直接双击 file:/// 离线打开）
 python track2_narrative_video/pipeline/cinema_compiler_v2.py \
