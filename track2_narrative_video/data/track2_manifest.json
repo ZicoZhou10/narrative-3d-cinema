@@ -589,8 +589,8 @@
   },
   "hygiene_verified": {
     "pass": true,
-    "record_count": 40,
-    "bytes": 7274188,
+    "record_count": 29,
+    "bytes": 6442238,
     "paradigm_counts": {
       "sft_distillation": 16,
       "agentic_multiturn_rsi": 9,

@@ -9,9 +9,9 @@
 Code-driven **4-FBO 3D Interactive Spatial Comic & Cinema Compiler** powering ***DAYLIGHT 2050*** (`v10_omni_cinema_sovereign`) — **100% procedural code, zero Diffusion assets, zero runtime CDN dependencies**, runnable directly in the browser or exported as deterministic `1080p60` video.
 
 Key capabilities:
-- **True 4-FBO Unified Compositor**: Both cover and 4-panel finale render 4 live independent `WebGLRenderTarget` portals through a unified `EffectComposer` (`0` `setScissor` bypasses, simultaneous living motion, and all-panel 3D gutter-breaking pop-outs with `0/1064` viewport clipping violations).
+- **True 4-FBO Unified Compositor**: Both cover and 4-panel finale render 4 live independent `WebGLRenderTarget` portals through a unified `EffectComposer` (`0` `setScissor` bypasses, simultaneous living motion, and all-panel 3D gutter-breaking pop-outs (`4/4` active panels, `0` callout clipping)).
 - **Continuous Embodied Protagonist (`#10`)**: Shared procedural rig across all 4 chapters (`06:40 Dawn` → `08:15 Sky-Rail Maglev` → `13:30 Swarm Lab` → `20:30 Dusk Stadium`) with 2-Bone IK, 3 LED visor expressions, and Verlet cloth/ribbon dynamics.
-- **Cinematic Post-FX & Deterministic 1080p60 Export**: Custom GLSL volumetric rays, depth of field, animated on-twos toggle, Director's Inspector, deterministic `seek(t)`, and `59/59` stereo audio-visual parity (`≤7.0 ms` drift).
+- **Cinematic Post-FX & Deterministic 1080p60 Export**: Custom GLSL volumetric rays, depth of field, animated on-twos toggle, Director's Inspector, deterministic `seek(t)`, and `59`-cue stereo audio-visual parity (Foley onset offset `≤7.0 ms`; soft-attack ambient pads `≤25.8 ms`).
 
 ![DAYLIGHT 2050 Four-Panel Live FBO Spread with 3D Gutter Breakouts](track2_narrative_video/runs/v10_omni_cinema_sovereign/eval_r2/finale_t2.png)
 
@@ -31,10 +31,10 @@ Key capabilities:
 
 | Metric | Verified Result |
 | :--- | :--- |
-| **4-Tier Anti-Reward-Hacking Auto-Eval** | **`31 / 31 (100%)`** · `117.7–160.4 FPS` · deterministic `seek(t)` pixel diff `0.000` |
-| **4-FBO Spatial Comic Pipeline** | 4 independent `WebGLRenderTarget` portals into unified `EffectComposer` (`0/1064` breakout clipping across 5 viewports) |
-| **1080p60 Video & Audio Sync** | `1920×1080 @ 60.0 fps` H.264 + AAC (`65,429,354 B`, attached to Release `v1.0.0`) · `59 / 59` audio cues synced within `≤7.0 ms` |
-| **3-Way AB/BA Blind Arena** | **`36.00 / 40` (`8W-0L-0T`, `100%` win rate, BT-Elo `1883.36`)** vs R1 handcrafted `v7` (`31.00`) & single-shot `v0` (`9.50`) |
+| **4-Tier Anti-Reward-Hacking Auto-Eval** | **`31 / 31 (100%)`** · `117.7 FPS` (RTX 3070 headless) · deterministic `seek(t)` pixel diff `0.000` |
+| **4-FBO Spatial Comic Pipeline** | 4 independent `WebGLRenderTarget` portals into unified `EffectComposer` (`4/4` active breakout panels, `0` callout clipping, `0` `setScissor` bypasses) |
+| **1080p60 Video & Audio Sync** | `1920×1080 @ 60.0 fps` H.264 + AAC (`65,429,354 B`, attached to Release `v1.0.0`) · `59` audio cues verified (`parity_report.json`: Foley `≤7.0 ms`, soft-attack pads `≤25.8 ms`) |
+| **3-Way AB/BA Blind Arena** | **`36.00 / 40` (`8W-0L-0T` isolated dual-subagent AB/BA blind arena; see [`blind_arena_summary_r2.md`](track2_narrative_video/eval/blind_arena_summary_r2.md))** vs R1 handcrafted `v7` (`31.00`) & single-shot `v0` (`9.50`) |
 | **Synthetic Training Dataset** | [`track2_video_dataset.jsonl`](track2_narrative_video/data/track2_video_dataset.jsonl) (**`29` records · `6.14 MB`**, SFT / Agentic RSI / DPO / RLVR) |
 
 ---

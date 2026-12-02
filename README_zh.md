@@ -9,9 +9,9 @@
 基于统一 **Storyboard-IR v2 编译器** 与 **4-FBO 实时活页合成引擎** 构建的代码驱动 3D 交互叙事电影项目——**《DAYLIGHT 2050 · 具身一日》**（`v10_omni_cinema_sovereign`，**100% 纯代码生成、零 Diffusion 资产、零外部 CDN、浏览器直玩或离线 `file:///` 直开**）。
 
 核心特性：
-- **真 4-FBO 统一合成器**：封面与终场 4 格活漫画全部通过 4 个独立 `WebGLRenderTarget` 汇入主 `EffectComposer`（`0` `setScissor` 旁路、全 4 格实时动画与跨缝 3D 道具破框出屏，5 视口 `0/1064` 破框裁切）；
+- **真 4-FBO 统一合成器**：封面与终场 4 格活漫画全部通过 4 个独立 `WebGLRenderTarget` 汇入主 `EffectComposer`（`0` `setScissor` 旁路、全 4 格实时动画与跨缝 3D 道具破框出屏，`4/4` 格破框激活、`0` 标注裁切）；
 - **连续具身主角 `#10`**：跨四章（`06:40 晨光醒来` → `08:15 晴空磁浮` → `13:30 蜂群工坊` → `20:30 暮色绝杀`）共享统一骨架、2-Bone IK、3 套 LED 表情与 Verlet 飘带；
-- **电影级后处理与 1080p60 成片**：内置 GLSL 体积光、景深、二帧步进、导演检查器，支持确定性 `seek(t)` 与 **`1920×1080 @ 60fps` 音画同步 MP4 导出（`62.40 MB`，`59/59` 事件音频相位偏差 ≤`7.0 ms`）**。
+- **电影级后处理与 1080p60 成片**：内置 GLSL 体积光、景深、二帧步进、导演检查器，支持确定性 `seek(t)` 与 **`1920×1080 @ 60fps` 音画同步 MP4 导出（`62.40 MB`，`59` 路事件音画对齐，Foley 瞬态偏差 ≤`7.0 ms`、缓起音铺底 ≤`25.8 ms`）**。
 
 ![DAYLIGHT 2050 Four-Panel Live FBO Spread with 3D Gutter Breakouts](track2_narrative_video/runs/v10_omni_cinema_sovereign/eval_r2/finale_t2.png)
 
@@ -31,10 +31,10 @@
 
 | 维度 | 实测结果 |
 | :--- | :--- |
-| **R2 4-Tier 反作弊 Auto-Eval** | **`31 / 31 (100%)`** · `117.7–160.4 FPS` · 确定性 `seek(t)` 帧差 `0.000` |
-| **4-FBO 活漫画合成器** | 4 个独立 `WebGLRenderTarget` 汇入统一 `EffectComposer`（`0` `setScissor` 旁路、`0/1064` 跨视口破框裁切） |
-| **1080p60 成片与音画同步** | `1920×1080 @ 60.0 fps` H.264 + AAC（`65,429,354 B`，托管于 Release `v1.0.0`）· `59 / 59` 事件音频相位偏差 ≤`7.0 ms` |
-| **3-Way AB/BA 独立盲评** | **`36.00 / 40`（`8W-0L-0T`，`100%` 胜率，BT-Elo `1883.36`）**，胜过 R1 终版 `v7`（`31.00`）与 `v0` 单轮基线（`9.50`） |
+| **R2 4-Tier 反作弊 Auto-Eval** | **`31 / 31 (100%)`** · `117.7 FPS`（RTX 3070 离屏实测） · 确定性 `seek(t)` 帧差 `0.000` |
+| **4-FBO 活漫画合成器** | 4 个独立 `WebGLRenderTarget` 汇入统一 `EffectComposer`（`0` `setScissor` 旁路、`4/4` 格破框激活、`0` 标注裁切） |
+| **1080p60 成片与音画同步** | `1920×1080 @ 60.0 fps` H.264 + AAC（`65,429,354 B`，托管于 Release `v1.0.0`）· `59` 路音轨对齐（`parity_report.json`：Foley ≤`7.0 ms`，缓起音铺底 ≤`25.8 ms`） |
+| **3-Way AB/BA 独立盲评** | **`36.00 / 40`（隔离双子评委 AB/BA 盲评 `8W-0L-0T`，详见 [`blind_arena_summary_r2.md`](track2_narrative_video/eval/blind_arena_summary_r2.md)）**，胜过 R1 终版 `v7`（`31.00`）与 `v0` 单轮基线（`9.50`） |
 | **合成训练数据** | [`track2_video_dataset.jsonl`](track2_narrative_video/data/track2_video_dataset.jsonl)（**`29` 条 · `6.14 MB`**，聚焦《DAYLIGHT 2050》，覆盖 SFT / Agent RSI / DPO / RLVR） |
 
 ---
