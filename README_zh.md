@@ -42,10 +42,11 @@
 ## 复现命令
 
 ```bash
-# 1. 从 Story IR 重新编译旗舰交互页（同时输出 HTTP 版与 file:/// 独立版）
+# 1. 从 Story IR 重新编译旗舰交互页（--standalone 可直接双击 file:/// 离线打开）
 python track2_narrative_video/pipeline/cinema_compiler_v2.py \
-  --story track2_narrative_video/pipeline/stories/daylight_2050_sovereign \
-  --out-dir _tmp_eval/daylight_2050_rebuild
+  --ir track2_narrative_video/pipeline/stories/daylight_2050_sovereign/ir.json \
+  --builders track2_narrative_video/pipeline/stories/daylight_2050_sovereign/scene_builders.js \
+  --out _tmp_eval/daylight_2050_rebuild.html --standalone
 
 # 2. 运行 R2 4-Tier 外部评测（旗舰单故事 30/30 门禁全过）
 python track2_narrative_video/eval/run_eval_r2.py \
@@ -54,7 +55,9 @@ python track2_narrative_video/eval/run_eval_r2.py \
 
 # 3. 本地重新渲染导出 1080p60 音画同步 MP4
 python track2_narrative_video/pipeline/render_video_v2.py \
-  --run-dir track2_narrative_video/runs/v10_omni_cinema_sovereign --serve-root .
+  --ir track2_narrative_video/runs/v10_omni_cinema_sovereign/ir.json \
+  --target track2_narrative_video/runs/v10_omni_cinema_sovereign/index.html \
+  --out _tmp_eval/final_cut.mp4 --serve-root .
 ```
 
 ## 开源协议

@@ -63,10 +63,11 @@ narrative-3d-cinema/
 ## Reproduction Commands
 
 ```bash
-# 1. Recompile interactive builds from Storyboard-IR v2
+# 1. Recompile interactive build from Storyboard-IR v2 (--standalone works offline via file:///)
 python track2_narrative_video/pipeline/cinema_compiler_v2.py \
-  --story track2_narrative_video/pipeline/stories/daylight_2050_sovereign \
-  --out-dir _tmp_eval/daylight_2050_rebuild
+  --ir track2_narrative_video/pipeline/stories/daylight_2050_sovereign/ir.json \
+  --builders track2_narrative_video/pipeline/stories/daylight_2050_sovereign/scene_builders.js \
+  --out _tmp_eval/daylight_2050_rebuild.html --standalone
 
 # 2. Run external 4-Tier automated verification (30/30 flagship single-story gates)
 python track2_narrative_video/eval/run_eval_r2.py \
@@ -75,7 +76,9 @@ python track2_narrative_video/eval/run_eval_r2.py \
 
 # 3. Re-render 1080p60 H.264+AAC MP4 film locally
 python track2_narrative_video/pipeline/render_video_v2.py \
-  --run-dir track2_narrative_video/runs/v10_omni_cinema_sovereign --serve-root .
+  --ir track2_narrative_video/runs/v10_omni_cinema_sovereign/ir.json \
+  --target track2_narrative_video/runs/v10_omni_cinema_sovereign/index.html \
+  --out _tmp_eval/final_cut.mp4 --serve-root .
 ```
 
 ## License
