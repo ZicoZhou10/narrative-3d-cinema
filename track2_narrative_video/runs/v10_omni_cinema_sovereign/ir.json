@@ -1,0 +1,839 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_version": "2.0",
+  "story_id": "daylight_2050_sovereign",
+  "title": "DAYLIGHT 2050 · 具身一日",
+  "subtitle": "SOLAR FUTURISM · 4-FBO LIVE SPATIAL CINEMA",
+  "edition_badge": "EDITION // 2050",
+  "user_prompt": "42-second 4-act embodied solar-futurism spatial comic cinema following humanoid #10 from 06:40 Kyoto dawn suite to 08:15 coastal maglev skyway, 13:30 drone-swarm solar atelier, and 20:30 rooftop bio-dome stadium bicycle-kick climax.",
+  "duration_sec": 42.0,
+  "fps_target": 60,
+  "resolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "art_direction": {
+    "preset_id": "solar_futurism",
+    "paper_hex": "#ece5d8",
+    "ink_hex": "#111827",
+    "accent_hex": "#e87a1e",
+    "secondary_hex": "#0c6f8c",
+    "post_grade": {
+      "bloom_strength": 0.24,
+      "bloom_radius": 0.42,
+      "bloom_threshold": 0.85,
+      "vignette": 0.16,
+      "warm_grade": 0.22,
+      "chromatic_aberration": 0.0007,
+      "grain": 0.006,
+      "ink_edge_strength": 0.88,
+      "halftone_strength": 0.11,
+      "on_twos_bullet_time": false
+    }
+  },
+  "palette": {
+    "daylight_arc": [
+      "#ffb86e",
+      "#5ca6e8",
+      "#f4d57c",
+      "#243b6b"
+    ],
+    "sky_zenith": "#1e5aa8",
+    "sky_horizon": "#f6e7cb",
+    "ground_base": "#d8cebd",
+    "highlight_hex": "#fff4d6"
+  },
+  "lighting_rig": {
+    "ibl_presets": {
+      "dawn": {
+        "top": "#2a66ad",
+        "mid": "#7aa9dc",
+        "hor": "#ffb86e",
+        "gnd": "#6f553b",
+        "sun": "#fff0be",
+        "sun_x": 0.52,
+        "sun_y": 0.42
+      },
+      "sky": {
+        "top": "#1358b0",
+        "mid": "#5ca6e8",
+        "hor": "#e6f2fa",
+        "gnd": "#5c7c66",
+        "sun": "#fff8dc",
+        "sun_x": 0.64,
+        "sun_y": 0.30
+      },
+      "lab": {
+        "top": "#2864ad",
+        "mid": "#6da8dc",
+        "hor": "#d4e4f0",
+        "gnd": "#3d4856",
+        "sun": "#fff4d6",
+        "sun_x": 0.58,
+        "sun_y": 0.22
+      },
+      "stadium": {
+        "top": "#0e1c3f",
+        "mid": "#22396e",
+        "hor": "#d2723e",
+        "gnd": "#183e2a",
+        "sun": "#fff2cf",
+        "sun_x": 0.25,
+        "sun_y": 0.38
+      }
+    },
+    "default_sun_elevation_deg": 34.0,
+    "sun_azimuth_deg": 35.0,
+    "volumetric_godrays": {
+      "enabled": true,
+      "density": 0.72,
+      "decay": 0.94,
+      "weight": 0.30,
+      "exposure": 0.42
+    }
+  },
+  "protagonist_rig": {
+    "id": "unit_10",
+    "badge_label": "#10",
+    "materials": {
+      "porcelain_hex": "#f5f0e6",
+      "carbon_hex": "#1e293b",
+      "titanium_hex": "#94a3b8",
+      "armor_hex": "#e87a1e",
+      "visor_hex": "#26eeff"
+    },
+    "ik_limbs": {
+      "arm_L": { "upper_len": 0.34, "lower_len": 0.32, "pole_vec": [0.0, 0.0, -1.0] },
+      "arm_R": { "upper_len": 0.34, "lower_len": 0.32, "pole_vec": [0.0, 0.0, -1.0] },
+      "leg_L": { "upper_len": 0.44, "lower_len": 0.42, "pole_vec": [0.0, 0.0, 1.0] },
+      "leg_R": { "upper_len": 0.44, "lower_len": 0.42, "pole_vec": [0.0, 0.0, 1.0] }
+    },
+    "visor_keyframes": [
+      { "t": 0.0, "emotion": "calm_scan", "color_hex": "#26eeff", "blink_hz": 0.5, "pattern": "bar" },
+      { "t": 6.8, "emotion": "awe_spark", "color_hex": "#facc15", "blink_hz": 0.9, "pattern": "wave" },
+      { "t": 12.0, "emotion": "focused_glide", "color_hex": "#38bdf8", "blink_hz": 1.2, "pattern": "chevrons" },
+      { "t": 20.0, "emotion": "awe_spark", "color_hex": "#f59e0b", "blink_hz": 1.4, "pattern": "wave" },
+      { "t": 25.0, "emotion": "alert_pulse", "color_hex": "#facc15", "blink_hz": 2.1, "pattern": "bar" },
+      { "t": 28.0, "emotion": "focused_glide", "color_hex": "#22d3ee", "blink_hz": 1.4, "pattern": "chevrons" },
+      { "t": 31.2, "emotion": "intense_strike", "color_hex": "#ef4444", "blink_hz": 2.4, "pattern": "target_lock" },
+      { "t": 33.4, "emotion": "triumph_smile", "color_hex": "#fb923c", "blink_hz": 1.8, "pattern": "arc_smile" }
+    ],
+    "cloth_chains": [
+      {
+        "chain_id": "scarf_main",
+        "attach_bone": "neck",
+        "rows": 6,
+        "cols": 2,
+        "segment_len": 0.11,
+        "damping": 0.96,
+        "stiffness": 0.85,
+        "gravity": -9.8,
+        "wind_amp": 1.45,
+        "color_hex": "#e87a1e",
+        "kind": "scarf"
+      },
+      {
+        "chain_id": "lab_tether",
+        "attach_bone": "pedestal",
+        "rows": 8,
+        "cols": 1,
+        "segment_len": 0.16,
+        "damping": 0.95,
+        "stiffness": 0.90,
+        "gravity": -9.8,
+        "wind_amp": 0.65,
+        "color_hex": "#38bdf8",
+        "kind": "tether"
+      },
+      {
+        "chain_id": "goal_net",
+        "attach_bone": "goal_frame",
+        "rows": 5,
+        "cols": 8,
+        "segment_len": 0.56,
+        "damping": 0.94,
+        "stiffness": 0.88,
+        "gravity": -6.5,
+        "wind_amp": 0.45,
+        "color_hex": "#38bdf8",
+        "kind": "goal_net"
+      }
+    ]
+  },
+  "cast": [
+    {
+      "actor_id": "unit_10",
+      "role": "protagonist",
+      "badge_label": "#10",
+      "armor_hex": "#e87a1e",
+      "visor_hex": "#26eeff"
+    },
+    {
+      "actor_id": "keeper_01",
+      "role": "goalie",
+      "badge_label": "#01",
+      "armor_hex": "#10b981",
+      "visor_hex": "#facc15"
+    },
+    {
+      "actor_id": "winger_07",
+      "role": "teammate",
+      "badge_label": "#07",
+      "armor_hex": "#e87a1e",
+      "visor_hex": "#26eeff"
+    },
+    {
+      "actor_id": "defender_04",
+      "role": "defender",
+      "badge_label": "#04",
+      "armor_hex": "#0ea5e9",
+      "visor_hex": "#fbbf24"
+    },
+    {
+      "actor_id": "defender_05",
+      "role": "defender",
+      "badge_label": "#05",
+      "armor_hex": "#0ea5e9",
+      "visor_hex": "#fbbf24"
+    }
+  ],
+  "cover_slide": {
+    "t_start": 0.0,
+    "t_end": 4.0,
+    "clock_start": "06:40",
+    "panel_labels": [
+      "06:40 晨光公寓 · DAWN",
+      "08:15 晴空磁浮 · SKY-RAIL",
+      "13:30 蜂群工坊 · ATELIER",
+      "20:30 暮色球场 · BIO-DOME"
+    ],
+    "origami_fold_window": [2.0, 4.0],
+    "wall_break_transition": "origami_4fbo_fold"
+  },
+  "chapters": [
+    {
+      "chapter_id": 1,
+      "time_of_day": "06:40",
+      "prev_time_of_day": "06:40",
+      "short_title": "晨光醒来",
+      "kicker": "01 / 06:40 · KYOTO DAWN SUITE",
+      "micro_caption_zh": "晨光唤醒折叠建筑与主角#10",
+      "micro_caption_en": "ELECTROCHROMIC DAWN SUITE",
+      "t_start": 4.0,
+      "t_end": 12.0,
+      "scene_builder": "daylight_dawn_apartment",
+      "scene_params": { "leaf_count": 240, "dust_motes": 120 },
+      "protagonist_pose_mode": "dawn_wake",
+      "lighting": {
+        "ibl_preset": "dawn",
+        "sky_top": "#2a66ad",
+        "sky_horizon": "#ffb86e",
+        "key_light": "#ffdcb0",
+        "accent": "#e87a1e",
+        "sun_elevation_deg": 16.0,
+        "bloom_strength": 0.20
+      },
+      "camera_cuts": [
+        {
+          "cut_id": "wide",
+          "label": "Wide Crane",
+          "shot_type": "wide_crane",
+          "focal_length_mm": 35,
+          "pos": [-2.2, 2.30, 4.35],
+          "target": [-0.15, 1.22, -1.1],
+          "roll_deg": 0.0,
+          "dof": { "enabled": false, "focus_dist": 5.5, "f_stop": 5.6 }
+        },
+        {
+          "cut_id": "cu",
+          "label": "Close Up",
+          "shot_type": "close_up",
+          "focal_length_mm": 55,
+          "pos": [2.05, 1.55, 5.55],
+          "target": [0.48, 1.06, -0.35],
+          "roll_deg": 0.0,
+          "dof": { "enabled": true, "focus_dist": 6.05, "f_stop": 2.2 }
+        },
+        {
+          "cut_id": "ots",
+          "label": "Over Shoulder",
+          "shot_type": "over_the_shoulder",
+          "focal_length_mm": 42,
+          "pos": [-1.45, 1.88, 3.15],
+          "target": [0.60, 1.12, -2.6],
+          "roll_deg": 0.0,
+          "dof": { "enabled": true, "focus_dist": 3.85, "f_stop": 2.8 }
+        },
+        {
+          "cut_id": "dutch",
+          "label": "Dutch Angle",
+          "shot_type": "dutch_angle",
+          "focal_length_mm": 28,
+          "pos": [3.15, 1.90, 2.95],
+          "target": [0.05, 1.12, -0.55],
+          "roll_deg": -11.5,
+          "dof": { "enabled": false, "focus_dist": 4.4, "f_stop": 5.6 }
+        },
+        {
+          "cut_id": "top",
+          "label": "Overhead",
+          "shot_type": "overhead_topdown",
+          "focal_length_mm": 28,
+          "pos": [0.0, 4.55, 1.45],
+          "target": [0.0, 0.45, -0.55],
+          "roll_deg": 0.0,
+          "dof": { "enabled": false, "focus_dist": 4.5, "f_stop": 8.0 }
+        }
+      ],
+      "svg_callouts": [
+        {
+          "id": "c1_a",
+          "anchor_target": "hero_head",
+          "anchor_offset": [0.0, 0.28, 0.0],
+          "label": "#10 具身晨醒 · DAWN SUIT",
+          "align": "right",
+          "accent_hex": "#e87a1e"
+        },
+        {
+          "id": "c1_b",
+          "anchor_target": "prop_main",
+          "anchor_offset": [0.0, 0.25, 0.0],
+          "label": "液压折叠床 · KINETIC BED",
+          "align": "left",
+          "accent_hex": "#0c6f8c"
+        }
+      ],
+      "interactive_toy": {
+        "action_id": "ch1_lidar_pulse",
+        "ui_label": "✦ LiDAR 扫描",
+        "control_type": "toggle",
+        "visual_response": "lidar_contour_scan_and_bed_fold"
+      },
+      "vfx_flex": ["lidar_wave", "sunbeams"],
+      "exit_wall_break": "window_dive"
+    },
+    {
+      "chapter_id": 2,
+      "time_of_day": "08:15",
+      "prev_time_of_day": "06:40",
+      "short_title": "晴空磁浮",
+      "kicker": "02 / 08:15 · COASTAL SKY-RAIL",
+      "micro_caption_zh": "玻璃穹顶磁浮舱疾驰过绿洲高塔",
+      "micro_caption_en": "PANORAMIC MAGLEV TRANSIT",
+      "t_start": 12.0,
+      "t_end": 20.0,
+      "scene_builder": "daylight_sky_rail",
+      "scene_params": { "tower_count": 28 },
+      "protagonist_pose_mode": "seated_pilot",
+      "lighting": {
+        "ibl_preset": "sky",
+        "sky_top": "#1358b0",
+        "sky_horizon": "#e6f2fa",
+        "key_light": "#fff8e8",
+        "accent": "#0ea5e9",
+        "sun_elevation_deg": 42.0,
+        "bloom_strength": 0.18
+      },
+      "camera_cuts": [
+        {
+          "cut_id": "wide",
+          "label": "Wide Crane",
+          "shot_type": "wide_crane",
+          "focal_length_mm": 35,
+          "pos": [3.55, 2.75, 4.95],
+          "target": [0.0, 1.38, -0.35],
+          "roll_deg": 0.0,
+          "dof": { "enabled": false, "focus_dist": 6.2, "f_stop": 5.6 }
+        },
+        {
+          "cut_id": "cu",
+          "label": "Close Up",
+          "shot_type": "close_up",
+          "focal_length_mm": 58,
+          "pos": [-1.45, 2.38, 5.55],
+          "target": [-0.15, 1.94, 0.15],
+          "roll_deg": 0.0,
+          "dof": { "enabled": true, "focus_dist": 5.6, "f_stop": 2.2 }
+        },
+        {
+          "cut_id": "ots",
+          "label": "Over Shoulder",
+          "shot_type": "over_the_shoulder",
+          "focal_length_mm": 42,
+          "pos": [-1.65, 2.45, 3.85],
+          "target": [0.10, 1.85, -1.80],
+          "roll_deg": 0.0,
+          "dof": { "enabled": true, "focus_dist": 4.0, "f_stop": 3.0 }
+        },
+        {
+          "cut_id": "dutch",
+          "label": "Dutch Angle",
+          "shot_type": "dutch_angle",
+          "focal_length_mm": 28,
+          "pos": [-3.15, 2.15, 4.15],
+          "target": [0.0, 1.32, 0.0],
+          "roll_deg": -11.5,
+          "dof": { "enabled": false, "focus_dist": 5.2, "f_stop": 5.6 }
+        },
+        {
+          "cut_id": "top",
+          "label": "Overhead",
+          "shot_type": "overhead_topdown",
+          "focal_length_mm": 30,
+          "pos": [0.0, 8.6, 1.6],
+          "target": [0.0, 0.95, 0.0],
+          "roll_deg": 0.0,
+          "dof": { "enabled": false, "focus_dist": 7.8, "f_stop": 8.0 }
+        }
+      ],
+      "svg_callouts": [
+        {
+          "id": "c2_a",
+          "anchor_target": "hero_head",
+          "anchor_offset": [0.0, 0.28, 0.0],
+          "label": "#10 磁浮驾舱 · CANOPY PILOT",
+          "align": "right",
+          "accent_hex": "#0ea5e9"
+        },
+        {
+          "id": "c2_b",
+          "anchor_target": "prop_main",
+          "anchor_offset": [0.0, 0.22, 0.0],
+          "label": "触觉推杆 · 248 KM/H",
+          "align": "left",
+          "accent_hex": "#e87a1e"
+        }
+      ],
+      "interactive_toy": {
+        "action_id": "ch2_hyper_boost",
+        "ui_label": "⚡ 超导加速",
+        "control_type": "toggle",
+        "visual_response": "speedlines_and_362kmh_hud"
+      },
+      "vfx_flex": ["speed_lines", "ar_ribbon"],
+      "exit_wall_break": "vortex_fold"
+    },
+    {
+      "chapter_id": 3,
+      "time_of_day": "13:30",
+      "prev_time_of_day": "08:15",
+      "short_title": "蜂群工坊",
+      "kicker": "03 / 13:30 · COASTAL SOLAR ATELIER",
+      "micro_caption_zh": "主角#10指挥24架蜂群焊装轨道阵列",
+      "micro_caption_en": "DRONE SWARM ORBITAL ARRAY",
+      "t_start": 20.0,
+      "t_end": 28.0,
+      "scene_builder": "daylight_solar_lab",
+      "scene_params": { "drone_count": 24, "gpu_morph_particles": 3200 },
+      "protagonist_pose_mode": "lab_conduct",
+      "lighting": {
+        "ibl_preset": "lab",
+        "sky_top": "#2864ad",
+        "sky_horizon": "#d4e4f0",
+        "key_light": "#fff6dc",
+        "accent": "#f59e0b",
+        "sun_elevation_deg": 66.0,
+        "bloom_strength": 0.16
+      },
+      "camera_cuts": [
+        {
+          "cut_id": "wide",
+          "label": "Wide Crane",
+          "shot_type": "wide_crane",
+          "focal_length_mm": 32,
+          "pos": [0.6, 5.1, 11.0],
+          "target": [0.0, 2.35, -1.1],
+          "roll_deg": 0.0,
+          "dof": { "enabled": false, "focus_dist": 10.5, "f_stop": 5.6 }
+        },
+        {
+          "cut_id": "cu",
+          "label": "Close Up",
+          "shot_type": "close_up",
+          "focal_length_mm": 50,
+          "pos": [1.45, 1.52, 7.15],
+          "target": [-0.32, 1.06, 1.50],
+          "roll_deg": 0.0,
+          "dof": { "enabled": true, "focus_dist": 5.9, "f_stop": 2.2 }
+        },
+        {
+          "cut_id": "ots",
+          "label": "Over Shoulder",
+          "shot_type": "over_the_shoulder",
+          "focal_length_mm": 36,
+          "pos": [-1.85, 2.02, 6.25],
+          "target": [-0.05, 1.05, -1.60],
+          "roll_deg": 0.0,
+          "dof": { "enabled": true, "focus_dist": 4.8, "f_stop": 2.8 }
+        },
+        {
+          "cut_id": "dutch",
+          "label": "Dutch Angle",
+          "shot_type": "dutch_angle",
+          "focal_length_mm": 28,
+          "pos": [3.65, 2.25, 4.35],
+          "target": [-0.10, 1.65, -0.55],
+          "roll_deg": -11.5,
+          "dof": { "enabled": false, "focus_dist": 5.8, "f_stop": 5.6 }
+        },
+        {
+          "cut_id": "top",
+          "label": "Overhead",
+          "shot_type": "overhead_topdown",
+          "focal_length_mm": 30,
+          "pos": [0.0, 9.2, 1.6],
+          "target": [0.0, 0.5, -0.5],
+          "roll_deg": 0.0,
+          "dof": { "enabled": false, "focus_dist": 9.0, "f_stop": 8.0 }
+        }
+      ],
+      "svg_callouts": [
+        {
+          "id": "c3_a",
+          "anchor_target": "hero_head",
+          "anchor_offset": [0.0, 0.30, 0.0],
+          "label": "#10 指挥光束 · CONDUCTOR",
+          "align": "right",
+          "accent_hex": "#0c6f8c"
+        },
+        {
+          "id": "c3_b",
+          "anchor_target": "prop_main",
+          "anchor_offset": [0.0, 0.40, 0.0],
+          "label": "24× 蜂群焊弧 · SOLAR ARRAY",
+          "align": "left",
+          "accent_hex": "#f59e0b"
+        }
+      ],
+      "interactive_toy": {
+        "action_id": "ch3_swarm_explode",
+        "ui_label": "✦ 蜂群展开",
+        "control_type": "toggle",
+        "visual_response": "drone_radius_expand_and_arcs"
+      },
+      "vfx_flex": ["welding_sparks", "gpu_morph"],
+      "exit_wall_break": "particle_morph"
+    },
+    {
+      "chapter_id": 4,
+      "time_of_day": "20:30",
+      "prev_time_of_day": "13:30",
+      "short_title": "暮色绝杀",
+      "kicker": "04 / 20:30 · BIO-DOME STADIUM",
+      "micro_caption_zh": "一拍两格子弹时间倒钩绝杀破门",
+      "micro_caption_en": "TWILIGHT STADIUM BICYCLE KICK",
+      "t_start": 28.0,
+      "t_end": 36.0,
+      "scene_builder": "daylight_twilight_stadium",
+      "scene_params": { "crowd_lights": 360, "fireworks": 420 },
+      "protagonist_pose_mode": "bicycle_kick",
+      "lighting": {
+        "ibl_preset": "stadium",
+        "sky_top": "#0e1c3f",
+        "sky_horizon": "#d2723e",
+        "key_light": "#ffdcb8",
+        "accent": "#22d3ee",
+        "sun_elevation_deg": 10.0,
+        "bloom_strength": 0.24
+      },
+      "camera_cuts": [
+        {
+          "cut_id": "wide",
+          "label": "Wide Crane",
+          "shot_type": "wide_crane",
+          "focal_length_mm": 32,
+          "pos": [-2.8, 3.6, 6.8],
+          "target": [0.2, 2.35, -3.2],
+          "roll_deg": 0.0,
+          "dof": { "enabled": false, "focus_dist": 7.4, "f_stop": 5.6 }
+        },
+        {
+          "cut_id": "cu",
+          "label": "Close Up",
+          "shot_type": "close_up",
+          "focal_length_mm": 50,
+          "pos": [2.45, 1.85, 6.75],
+          "target": [-0.55, 1.24, 0.55],
+          "roll_deg": 0.0,
+          "dof": { "enabled": true, "focus_dist": 6.9, "f_stop": 2.4 }
+        },
+        {
+          "cut_id": "ots",
+          "label": "Over Shoulder",
+          "shot_type": "over_the_shoulder",
+          "focal_length_mm": 38,
+          "pos": [-2.45, 2.25, 5.25],
+          "target": [0.10, 1.35, -4.5],
+          "roll_deg": 0.0,
+          "dof": { "enabled": true, "focus_dist": 5.1, "f_stop": 3.0 }
+        },
+        {
+          "cut_id": "dutch",
+          "label": "Dutch Angle",
+          "shot_type": "dutch_angle",
+          "focal_length_mm": 28,
+          "pos": [3.5, 2.25, 4.2],
+          "target": [0.0, 1.25, -1.6],
+          "roll_deg": -11.5,
+          "dof": { "enabled": false, "focus_dist": 5.6, "f_stop": 5.6 }
+        },
+        {
+          "cut_id": "top",
+          "label": "Overhead",
+          "shot_type": "overhead_topdown",
+          "focal_length_mm": 30,
+          "pos": [0.0, 9.6, 1.2],
+          "target": [0.0, 0.4, -2.2],
+          "roll_deg": 0.0,
+          "dof": { "enabled": false, "focus_dist": 9.4, "f_stop": 8.0 }
+        }
+      ],
+      "svg_callouts": [
+        {
+          "id": "c4_a",
+          "anchor_target": "hero_head",
+          "anchor_offset": [0.0, 0.35, 0.0],
+          "label": "#10 倒钩凌空 · STRIKER",
+          "align": "left",
+          "accent_hex": "#22d3ee"
+        },
+        {
+          "id": "c4_b",
+          "anchor_target": "prop_main",
+          "anchor_offset": [0.0, 0.35, 0.0],
+          "label": "海岸生物穹顶 · 2-2",
+          "align": "right",
+          "accent_hex": "#e87a1e"
+        }
+      ],
+      "interactive_toy": {
+        "action_id": "ch4_bullet_time",
+        "ui_label": "⚡ 子弹时间 · 0.15x",
+        "control_type": "toggle",
+        "visual_response": "on_twos_bullet_time_strike"
+      },
+      "vfx_flex": ["bullet_time_tint", "kick_halo", "fireworks"],
+      "exit_wall_break": "quad_spread_zoom"
+    }
+  ],
+  "gutter_breakouts": [
+    {
+      "panel_index": 0,
+      "breakout_id": "brk_0",
+      "subject_type": "protagonist_chibi",
+      "anchor_edge": "top_gutter",
+      "z_depth": 1.9,
+      "shadow_opacity": 0.42,
+      "scale": 0.98,
+      "motion_mode": "float_spin"
+    },
+    {
+      "panel_index": 1,
+      "breakout_id": "brk_1",
+      "subject_type": "maglev_fin",
+      "anchor_edge": "center_gutter",
+      "z_depth": 2.0,
+      "shadow_opacity": 0.45,
+      "scale": 1.04,
+      "motion_mode": "glide_bob"
+    },
+    {
+      "panel_index": 2,
+      "breakout_id": "brk_2",
+      "subject_type": "drone_core",
+      "anchor_edge": "bottom_left",
+      "z_depth": 2.0,
+      "shadow_opacity": 0.44,
+      "scale": 1.06,
+      "motion_mode": "orbit_pulse"
+    },
+    {
+      "panel_index": 3,
+      "breakout_id": "brk_3",
+      "subject_type": "match_ball",
+      "anchor_edge": "bottom_right",
+      "z_depth": 2.1,
+      "shadow_opacity": 0.48,
+      "scale": 1.08,
+      "motion_mode": "kick_arc"
+    }
+  ],
+  "live_4panel_finale": {
+    "t_start": 36.0,
+    "t_end": 42.0,
+    "fbo_resolution": [256, 144],
+    "bevel_depth": 6.0,
+    "panel_click_behavior": "jump_to_chapter_start"
+  },
+  "audio_manifest": {
+    "sample_rate": 48000,
+    "bpm": 120,
+    "key": "C",
+    "scale": [0, 2, 4, 5, 7, 9, 11],
+    "tempo_map": [
+      { "t": 0.0, "bpm": 120, "time_scale": 1.0 },
+      { "t": 12.0, "bpm": 120, "time_scale": 1.0 },
+      { "t": 20.0, "bpm": 120, "time_scale": 1.0 },
+      { "t": 28.0, "bpm": 120, "time_scale": 1.0 },
+      { "t": 36.0, "bpm": 120, "time_scale": 1.0 }
+    ],
+    "master": {
+      "gain": 0.80,
+      "limiter_drive": 1.22,
+      "reverb_mix": 0.16
+    },
+    "polyphonic_voices": [
+      {
+        "voice_id": "pad_warm",
+        "role": "pad",
+        "waveform": "triangle",
+        "detune_cents": 6.0,
+        "adsr": { "a": 0.12, "d": 0.35, "s": 0.72, "r": 0.55 },
+        "filter": { "type": "lowpass", "cutoff_hz": 1650.0, "q": 0.8 },
+        "pan": -0.15,
+        "notes": [
+          { "t": 0.05, "dur": 3.4, "freq_hz": 261.63, "vel": 0.54 },
+          { "t": 0.05, "dur": 3.4, "freq_hz": 329.63, "vel": 0.46 },
+          { "t": 4.0, "dur": 7.4, "freq_hz": 349.23, "vel": 0.56 },
+          { "t": 4.0, "dur": 7.4, "freq_hz": 440.00, "vel": 0.46 },
+          { "t": 12.0, "dur": 7.4, "freq_hz": 392.00, "vel": 0.56 },
+          { "t": 12.0, "dur": 7.4, "freq_hz": 493.88, "vel": 0.46 },
+          { "t": 20.0, "dur": 7.4, "freq_hz": 440.00, "vel": 0.58 },
+          { "t": 20.0, "dur": 7.4, "freq_hz": 523.25, "vel": 0.48 },
+          { "t": 28.0, "dur": 7.4, "freq_hz": 293.66, "vel": 0.62 },
+          { "t": 28.0, "dur": 7.4, "freq_hz": 392.00, "vel": 0.52 },
+          { "t": 36.0, "dur": 5.2, "freq_hz": 261.63, "vel": 0.58 },
+          { "t": 36.0, "dur": 5.2, "freq_hz": 392.00, "vel": 0.50 }
+        ]
+      },
+      {
+        "voice_id": "bass_sub",
+        "role": "bass",
+        "waveform": "sine",
+        "detune_cents": 0.0,
+        "adsr": { "a": 0.02, "d": 0.22, "s": 0.68, "r": 0.25 },
+        "filter": { "type": "lowpass", "cutoff_hz": 460.0, "q": 0.9 },
+        "pan": 0.0,
+        "notes": [
+          { "t": 0.1, "dur": 3.2, "freq_hz": 130.81, "vel": 0.70 },
+          { "t": 4.0, "dur": 3.5, "freq_hz": 87.31, "vel": 0.72 },
+          { "t": 8.0, "dur": 3.5, "freq_hz": 98.00, "vel": 0.72 },
+          { "t": 12.0, "dur": 3.6, "freq_hz": 98.00, "vel": 0.74 },
+          { "t": 16.0, "dur": 3.6, "freq_hz": 110.00, "vel": 0.76 },
+          { "t": 20.0, "dur": 3.6, "freq_hz": 110.00, "vel": 0.76 },
+          { "t": 24.0, "dur": 3.6, "freq_hz": 123.47, "vel": 0.76 },
+          { "t": 28.0, "dur": 3.6, "freq_hz": 73.42, "vel": 0.80 },
+          { "t": 32.0, "dur": 3.6, "freq_hz": 98.00, "vel": 0.82 },
+          { "t": 36.0, "dur": 5.0, "freq_hz": 65.41, "vel": 0.76 }
+        ]
+      },
+      {
+        "voice_id": "arp_pulse",
+        "role": "arp",
+        "waveform": "super_saw",
+        "detune_cents": 12.0,
+        "adsr": { "a": 0.01, "d": 0.14, "s": 0.36, "r": 0.20 },
+        "filter": { "type": "lowpass", "cutoff_hz": 2400.0, "q": 1.1 },
+        "pan": 0.35,
+        "notes": [
+          { "t": 0.4, "dur": 0.35, "freq_hz": 523.25, "vel": 0.48 },
+          { "t": 1.0, "dur": 0.35, "freq_hz": 659.25, "vel": 0.50 },
+          { "t": 2.0, "dur": 0.45, "freq_hz": 783.99, "vel": 0.54 },
+          { "t": 5.0, "dur": 0.40, "freq_hz": 523.25, "vel": 0.52 },
+          { "t": 9.0, "dur": 0.40, "freq_hz": 659.25, "vel": 0.54 },
+          { "t": 13.0, "dur": 0.35, "freq_hz": 587.33, "vel": 0.55 },
+          { "t": 15.0, "dur": 0.35, "freq_hz": 783.99, "vel": 0.58 },
+          { "t": 17.0, "dur": 0.45, "freq_hz": 880.00, "vel": 0.62 },
+          { "t": 21.0, "dur": 0.35, "freq_hz": 659.25, "vel": 0.56 },
+          { "t": 24.5, "dur": 0.40, "freq_hz": 880.00, "vel": 0.60 },
+          { "t": 29.0, "dur": 0.35, "freq_hz": 587.33, "vel": 0.58 },
+          { "t": 30.5, "dur": 0.35, "freq_hz": 783.99, "vel": 0.60 },
+          { "t": 33.4, "dur": 0.55, "freq_hz": 1046.50, "vel": 0.64 },
+          { "t": 37.0, "dur": 0.55, "freq_hz": 783.99, "vel": 0.56 },
+          { "t": 39.2, "dur": 0.85, "freq_hz": 1046.50, "vel": 0.60 }
+        ]
+      },
+      {
+        "voice_id": "lead_chime",
+        "role": "lead",
+        "waveform": "square",
+        "detune_cents": 4.0,
+        "adsr": { "a": 0.02, "d": 0.18, "s": 0.45, "r": 0.35 },
+        "filter": { "type": "lowpass", "cutoff_hz": 2100.0, "q": 0.9 },
+        "pan": -0.32,
+        "notes": [
+          { "t": 6.2, "dur": 0.8, "freq_hz": 659.25, "vel": 0.48 },
+          { "t": 14.5, "dur": 0.8, "freq_hz": 783.99, "vel": 0.52 },
+          { "t": 22.2, "dur": 0.9, "freq_hz": 880.00, "vel": 0.52 },
+          { "t": 33.2, "dur": 1.6, "freq_hz": 1046.50, "vel": 0.60 },
+          { "t": 38.0, "dur": 1.4, "freq_hz": 783.99, "vel": 0.52 }
+        ]
+      }
+    ],
+    "foley_cues": [
+      { "cue_id": "flap_cover_0", "t": 0.15, "dur": 0.06, "model": "split_flap", "freq_hz": 1850.0, "q": 2.4, "pan": -0.35, "gain": 0.45, "seed": 20501 },
+      { "cue_id": "origami_whoosh", "t": 2.1, "dur": 1.4, "model": "whoosh_svf", "freq_hz": 280.0, "freq_end_hz": 1420.0, "q": 1.6, "pan": 0.42, "gain": 0.42, "seed": 20502 },
+      { "cue_id": "flap_ch1", "t": 4.0, "dur": 0.06, "model": "split_flap", "freq_hz": 1850.0, "q": 2.4, "pan": 0.0, "gain": 0.48, "seed": 20503 },
+      { "cue_id": "dawn_lidar_ks", "t": 5.4, "dur": 0.55, "model": "karplus_strong", "freq_hz": 523.25, "damping": 0.25, "brightness": 0.72, "pan": -0.45, "gain": 0.52, "seed": 20504 },
+      { "cue_id": "window_dive_whoosh", "t": 10.8, "dur": 1.0, "model": "whoosh_svf", "freq_hz": 340.0, "freq_end_hz": 1560.0, "q": 1.6, "pan": -0.40, "gain": 0.42, "seed": 20505 },
+      { "cue_id": "flap_ch2", "t": 12.0, "dur": 0.06, "model": "split_flap", "freq_hz": 1850.0, "q": 2.4, "pan": 0.0, "gain": 0.48, "seed": 20506 },
+      { "cue_id": "skyrail_chime", "t": 14.5, "dur": 0.70, "model": "modal_bar", "freq_hz": 659.25, "damping": 2.2, "pan": 0.50, "gain": 0.48, "seed": 20507 },
+      { "cue_id": "boost_chime", "t": 17.6, "dur": 0.65, "model": "modal_bar", "freq_hz": 880.00, "damping": 2.0, "pan": -0.45, "gain": 0.48, "seed": 20508 },
+      { "cue_id": "vortex_whoosh", "t": 18.8, "dur": 1.1, "model": "whoosh_svf", "freq_hz": 420.0, "freq_end_hz": 1880.0, "q": 1.5, "pan": 0.45, "gain": 0.42, "seed": 20509 },
+      { "cue_id": "flap_ch3", "t": 20.0, "dur": 0.06, "model": "split_flap", "freq_hz": 1850.0, "q": 2.4, "pan": 0.0, "gain": 0.48, "seed": 20510 },
+      { "cue_id": "lab_weld_arc_1", "t": 22.2, "dur": 0.52, "model": "welding_arc", "freq_hz": 2550.0, "q": 1.3, "pan": -0.45, "gain": 0.44, "seed": 20511 },
+      { "cue_id": "lab_lock_ks", "t": 25.6, "dur": 0.55, "model": "karplus_strong", "freq_hz": 659.25, "damping": 0.22, "brightness": 0.78, "pan": 0.45, "gain": 0.52, "seed": 20512 },
+      { "cue_id": "flap_ch4", "t": 28.0, "dur": 0.06, "model": "split_flap", "freq_hz": 1850.0, "q": 2.4, "pan": 0.0, "gain": 0.48, "seed": 20513 },
+      { "cue_id": "bicycle_kick_strike", "t": 32.0, "dur": 0.30, "model": "kick_membrane", "freq_hz": 152.0, "freq_end_hz": 42.0, "pan": 0.0, "gain": 0.68, "seed": 20514 },
+      { "cue_id": "goal_impact_kick", "t": 33.2, "dur": 0.28, "model": "kick_membrane", "freq_hz": 132.0, "freq_end_hz": 46.0, "pan": 0.0, "gain": 0.64, "seed": 20515 },
+      { "cue_id": "goal_celebrate_bar", "t": 34.4, "dur": 0.80, "model": "modal_bar", "freq_hz": 1046.5, "damping": 1.8, "pan": 0.45, "gain": 0.50, "seed": 20516 },
+      { "cue_id": "flap_finale", "t": 36.0, "dur": 0.06, "model": "split_flap", "freq_hz": 1850.0, "q": 2.4, "pan": 0.0, "gain": 0.48, "seed": 20517 }
+    ],
+    "filter_sweeps": [
+      { "t0": 2.0, "t1": 4.0, "bus": "master", "type": "lowpass", "f0_hz": 900.0, "f1_hz": 6800.0, "q": 0.9 },
+      { "t0": 16.0, "t1": 18.8, "bus": "master", "type": "lowpass", "f0_hz": 1400.0, "f1_hz": 8400.0, "q": 0.9 },
+      { "t0": 30.8, "t1": 32.6, "bus": "master", "type": "lowpass", "f0_hz": 6800.0, "f1_hz": 1200.0, "q": 0.9 },
+      { "t0": 32.6, "t1": 35.4, "bus": "master", "type": "lowpass", "f0_hz": 1200.0, "f1_hz": 9400.0, "q": 0.8 }
+    ]
+  },
+  "director_api": {
+    "global_name": "__DIRECTOR__",
+    "methods": [
+      "duration",
+      "seek",
+      "setPlaying",
+      "goToSection",
+      "triggerChapterAction",
+      "resetInteractions",
+      "setExportMode",
+      "getState",
+      "getTelemetry",
+      "getStoryMeta",
+      "getProtagonistProbe",
+      "setInspectorOpen",
+      "resetInspector",
+      "getCameraCuts",
+      "setCameraCut",
+      "setFocalLength",
+      "setDebugPass",
+      "setSteppedMode",
+      "getAudioManifest",
+      "toggleAudio",
+      "getR2Diagnostics"
+    ]
+  },
+  "canonical_eval_timestamps": [
+    { "id": "frame_01", "t": 1.2, "section": "cover", "label": "00 · COVER 4-FBO" },
+    { "id": "frame_02", "t": 3.2, "section": "cover", "label": "00 · ORIGAMI PORTAL" },
+    { "id": "frame_03", "t": 6.2, "section": "ch1", "label": "01 · 06:40 DAWN LIDAR" },
+    { "id": "frame_04", "t": 9.8, "section": "ch1", "label": "01 · 06:40 KINETIC ROOM" },
+    { "id": "frame_05", "t": 14.5, "section": "ch2", "label": "02 · 08:15 SKY-RAIL" },
+    { "id": "frame_06", "t": 17.6, "section": "ch2", "label": "02 · 08:15 HYPER BOOST" },
+    { "id": "frame_07", "t": 22.2, "section": "ch3", "label": "03 · 13:30 DRONE SWARM" },
+    { "id": "frame_08", "t": 25.8, "section": "ch3", "label": "03 · 13:30 SOLAR LOCK" },
+    { "id": "frame_09", "t": 30.2, "section": "ch4", "label": "04 · 20:30 MATCH BUILD" },
+    { "id": "frame_10", "t": 32.0, "section": "ch4", "label": "04 · 20:30 BICYCLE KICK" },
+    { "id": "frame_11", "t": 34.4, "section": "ch4", "label": "04 · 20:30 GOAL & PYRO" },
+    { "id": "frame_12", "t": 39.2, "section": "finale", "label": "05 · 4-PANEL FINALE" }
+  ]
+}

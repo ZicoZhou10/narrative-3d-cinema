@@ -1,0 +1,1432 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Narrative Cinema IR v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "story_id",
+    "title",
+    "subtitle",
+    "edition_badge",
+    "user_prompt",
+    "duration_sec",
+    "fps_target",
+    "resolution",
+    "art_direction",
+    "palette",
+    "lighting_rig",
+    "protagonist_rig",
+    "cast",
+    "cover_slide",
+    "chapters",
+    "gutter_breakouts",
+    "live_4panel_finale",
+    "audio_manifest",
+    "director_api",
+    "canonical_eval_timestamps"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "2.0"
+    },
+    "story_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subtitle": {
+      "type": "string",
+      "minLength": 1
+    },
+    "edition_badge": {
+      "type": "string",
+      "minLength": 1
+    },
+    "user_prompt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "duration_sec": {
+      "type": "number",
+      "minimum": 4.0,
+      "maximum": 120.0
+    },
+    "fps_target": {
+      "type": "integer",
+      "enum": [
+        24,
+        30,
+        60
+      ]
+    },
+    "resolution": {
+      "type": "object",
+      "required": [
+        "width",
+        "height"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 320,
+          "maximum": 3840
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 240,
+          "maximum": 2160
+        }
+      }
+    },
+    "art_direction": {
+      "type": "object",
+      "required": [
+        "preset_id",
+        "paper_hex",
+        "ink_hex",
+        "accent_hex",
+        "secondary_hex",
+        "post_grade"
+      ],
+      "properties": {
+        "preset_id": {
+          "type": "string",
+          "enum": [
+            "solar_futurism",
+            "orbital_zero_g",
+            "abyssal_bioluminescence",
+            "editorial_smoke"
+          ]
+        },
+        "paper_hex": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "ink_hex": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "accent_hex": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "secondary_hex": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "post_grade": {
+          "type": "object",
+          "required": [
+            "bloom_strength",
+            "bloom_radius",
+            "bloom_threshold",
+            "vignette",
+            "warm_grade",
+            "chromatic_aberration",
+            "grain",
+            "ink_edge_strength",
+            "halftone_strength",
+            "on_twos_bullet_time"
+          ],
+          "properties": {
+            "bloom_strength": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.2
+            },
+            "bloom_radius": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.5
+            },
+            "bloom_threshold": {
+              "type": "number",
+              "minimum": 0.4,
+              "maximum": 1.5
+            },
+            "vignette": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 0.8
+            },
+            "warm_grade": {
+              "type": "number",
+              "minimum": -1.0,
+              "maximum": 1.0
+            },
+            "chromatic_aberration": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 0.02
+            },
+            "grain": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 0.05
+            },
+            "ink_edge_strength": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            },
+            "halftone_strength": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            },
+            "on_twos_bullet_time": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "palette": {
+      "type": "object",
+      "required": [
+        "daylight_arc",
+        "sky_zenith",
+        "sky_horizon",
+        "ground_base",
+        "highlight_hex"
+      ],
+      "properties": {
+        "daylight_arc": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          }
+        },
+        "sky_zenith": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "sky_horizon": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "ground_base": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "highlight_hex": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        }
+      }
+    },
+    "lighting_rig": {
+      "type": "object",
+      "required": [
+        "ibl_presets",
+        "default_sun_elevation_deg",
+        "sun_azimuth_deg",
+        "volumetric_godrays"
+      ],
+      "properties": {
+        "ibl_presets": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "top",
+              "mid",
+              "hor",
+              "gnd",
+              "sun",
+              "sun_x",
+              "sun_y"
+            ],
+            "properties": {
+              "top": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "mid": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "hor": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "gnd": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "sun": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "sun_x": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 1.0
+              },
+              "sun_y": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 1.0
+              }
+            }
+          }
+        },
+        "default_sun_elevation_deg": {
+          "type": "number",
+          "minimum": -10.0,
+          "maximum": 89.0
+        },
+        "sun_azimuth_deg": {
+          "type": "number",
+          "minimum": -360.0,
+          "maximum": 360.0
+        },
+        "volumetric_godrays": {
+          "type": "object",
+          "required": [
+            "enabled",
+            "density",
+            "decay",
+            "weight",
+            "exposure"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "density": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 2.0
+            },
+            "decay": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 1.0
+            },
+            "weight": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            },
+            "exposure": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 2.0
+            }
+          }
+        }
+      }
+    },
+    "protagonist_rig": {
+      "type": "object",
+      "required": [
+        "id",
+        "badge_label",
+        "materials",
+        "ik_limbs",
+        "visor_keyframes",
+        "cloth_chains"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "badge_label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "materials": {
+          "type": "object",
+          "required": [
+            "porcelain_hex",
+            "carbon_hex",
+            "titanium_hex",
+            "armor_hex",
+            "visor_hex"
+          ],
+          "properties": {
+            "porcelain_hex": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "carbon_hex": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "titanium_hex": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "armor_hex": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "visor_hex": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
+          }
+        },
+        "ik_limbs": {
+          "type": "object",
+          "required": [
+            "arm_L",
+            "arm_R",
+            "leg_L",
+            "leg_R"
+          ],
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "upper_len",
+              "lower_len",
+              "pole_vec"
+            ],
+            "properties": {
+              "upper_len": {
+                "type": "number",
+                "minimum": 0.05
+              },
+              "lower_len": {
+                "type": "number",
+                "minimum": 0.05
+              },
+              "pole_vec": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        "visor_keyframes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "t",
+              "emotion",
+              "color_hex",
+              "blink_hz",
+              "pattern"
+            ],
+            "properties": {
+              "t": {
+                "type": "number",
+                "minimum": 0.0
+              },
+              "emotion": {
+                "type": "string",
+                "enum": [
+                  "calm_scan",
+                  "focused_glide",
+                  "awe_spark",
+                  "intense_strike",
+                  "triumph_smile",
+                  "alert_pulse"
+                ]
+              },
+              "color_hex": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "blink_hz": {
+                "type": "number",
+                "minimum": 0.0
+              },
+              "pattern": {
+                "type": "string",
+                "enum": [
+                  "bar",
+                  "chevrons",
+                  "arc_smile",
+                  "target_lock",
+                  "wave"
+                ]
+              }
+            }
+          }
+        },
+        "cloth_chains": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "chain_id",
+              "attach_bone",
+              "rows",
+              "cols",
+              "segment_len",
+              "damping",
+              "stiffness",
+              "gravity",
+              "wind_amp",
+              "color_hex",
+              "kind"
+            ],
+            "properties": {
+              "chain_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "attach_bone": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rows": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 12
+              },
+              "cols": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12
+              },
+              "segment_len": {
+                "type": "number",
+                "minimum": 0.02
+              },
+              "damping": {
+                "type": "number",
+                "minimum": 0.8,
+                "maximum": 0.999
+              },
+              "stiffness": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 1.0
+              },
+              "gravity": {
+                "type": "number"
+              },
+              "wind_amp": {
+                "type": "number",
+                "minimum": 0.0
+              },
+              "color_hex": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "scarf",
+                  "cape",
+                  "banner",
+                  "goal_net",
+                  "tether"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "cast": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "actor_id",
+          "role",
+          "badge_label",
+          "armor_hex",
+          "visor_hex"
+        ],
+        "properties": {
+          "actor_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "badge_label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "armor_hex": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "visor_hex": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          }
+        }
+      }
+    },
+    "cover_slide": {
+      "type": "object",
+      "required": [
+        "t_start",
+        "t_end",
+        "clock_start",
+        "panel_labels",
+        "origami_fold_window",
+        "wall_break_transition"
+      ],
+      "properties": {
+        "t_start": {
+          "type": "number",
+          "minimum": 0.0
+        },
+        "t_end": {
+          "type": "number",
+          "exclusiveMinimum": 0.0
+        },
+        "clock_start": {
+          "type": "string",
+          "pattern": "^[0-9]{2}:[0-9]{2}$"
+        },
+        "panel_labels": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "origami_fold_window": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0.0
+          }
+        },
+        "wall_break_transition": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "chapters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": [
+          "chapter_id",
+          "time_of_day",
+          "prev_time_of_day",
+          "short_title",
+          "kicker",
+          "micro_caption_zh",
+          "micro_caption_en",
+          "t_start",
+          "t_end",
+          "scene_builder",
+          "scene_params",
+          "protagonist_pose_mode",
+          "lighting",
+          "camera_cuts",
+          "svg_callouts",
+          "interactive_toy",
+          "vfx_flex",
+          "exit_wall_break"
+        ],
+        "properties": {
+          "chapter_id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          },
+          "time_of_day": {
+            "type": "string",
+            "pattern": "^[0-9]{2}:[0-9]{2}$"
+          },
+          "prev_time_of_day": {
+            "type": "string",
+            "pattern": "^[0-9]{2}:[0-9]{2}$"
+          },
+          "short_title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kicker": {
+            "type": "string",
+            "minLength": 1
+          },
+          "micro_caption_zh": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "micro_caption_en": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "t_start": {
+            "type": "number",
+            "minimum": 0.0
+          },
+          "t_end": {
+            "type": "number",
+            "exclusiveMinimum": 0.0
+          },
+          "scene_builder": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scene_params": {
+            "type": "object"
+          },
+          "protagonist_pose_mode": {
+            "type": "string",
+            "minLength": 1
+          },
+          "lighting": {
+            "type": "object",
+            "required": [
+              "ibl_preset",
+              "sky_top",
+              "sky_horizon",
+              "key_light",
+              "accent",
+              "sun_elevation_deg",
+              "bloom_strength"
+            ],
+            "properties": {
+              "ibl_preset": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sky_top": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "sky_horizon": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "key_light": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "accent": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "sun_elevation_deg": {
+                "type": "number",
+                "minimum": -10.0,
+                "maximum": 89.0
+              },
+              "bloom_strength": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 1.2
+              }
+            }
+          },
+          "camera_cuts": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "required": [
+                "cut_id",
+                "label",
+                "shot_type",
+                "focal_length_mm",
+                "pos",
+                "target",
+                "roll_deg",
+                "dof"
+              ],
+              "properties": {
+                "cut_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "shot_type": {
+                  "type": "string",
+                  "enum": [
+                    "wide_crane",
+                    "close_up",
+                    "over_the_shoulder",
+                    "dutch_angle",
+                    "overhead_topdown"
+                  ]
+                },
+                "focal_length_mm": {
+                  "type": "number",
+                  "minimum": 18.0,
+                  "maximum": 120.0
+                },
+                "pos": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "target": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "roll_deg": {
+                  "type": "number"
+                },
+                "dof": {
+                  "type": "object",
+                  "required": [
+                    "enabled",
+                    "focus_dist",
+                    "f_stop"
+                  ],
+                  "properties": {
+                    "enabled": {
+                      "type": "boolean"
+                    },
+                    "focus_dist": {
+                      "type": "number",
+                      "minimum": 0.1
+                    },
+                    "f_stop": {
+                      "type": "number",
+                      "minimum": 1.0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "svg_callouts": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "anchor_target",
+                "anchor_offset",
+                "label",
+                "align",
+                "accent_hex"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "anchor_target": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "anchor_offset": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 28
+                },
+                "align": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right"
+                  ]
+                },
+                "accent_hex": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                }
+              }
+            }
+          },
+          "interactive_toy": {
+            "type": "object",
+            "required": [
+              "action_id",
+              "ui_label",
+              "control_type",
+              "visual_response"
+            ],
+            "properties": {
+              "action_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ui_label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "control_type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "visual_response": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "vfx_flex": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "exit_wall_break": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "gutter_breakouts": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "panel_index",
+          "breakout_id",
+          "subject_type",
+          "anchor_edge",
+          "z_depth",
+          "shadow_opacity",
+          "scale",
+          "motion_mode"
+        ],
+        "properties": {
+          "panel_index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "breakout_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "subject_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "anchor_edge": {
+            "type": "string",
+            "enum": [
+              "top_right",
+              "center_gutter",
+              "bottom_left",
+              "bottom_right",
+              "top_gutter"
+            ]
+          },
+          "z_depth": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 5.0
+          },
+          "shadow_opacity": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 0.8
+          },
+          "scale": {
+            "type": "number",
+            "minimum": 0.2,
+            "maximum": 2.5
+          },
+          "motion_mode": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "live_4panel_finale": {
+      "type": "object",
+      "required": [
+        "t_start",
+        "t_end",
+        "fbo_resolution",
+        "bevel_depth",
+        "panel_click_behavior"
+      ],
+      "properties": {
+        "t_start": {
+          "type": "number",
+          "minimum": 0.0
+        },
+        "t_end": {
+          "type": "number",
+          "exclusiveMinimum": 0.0
+        },
+        "fbo_resolution": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 128,
+            "maximum": 2048
+          }
+        },
+        "bevel_depth": {
+          "type": "number",
+          "minimum": 0.0
+        },
+        "panel_click_behavior": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "audio_manifest": {
+      "type": "object",
+      "required": [
+        "sample_rate",
+        "bpm",
+        "key",
+        "scale",
+        "tempo_map",
+        "master",
+        "polyphonic_voices",
+        "foley_cues",
+        "filter_sweeps"
+      ],
+      "properties": {
+        "sample_rate": {
+          "const": 48000
+        },
+        "bpm": {
+          "type": "number",
+          "minimum": 40.0,
+          "maximum": 220.0
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scale": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "integer"
+          }
+        },
+        "tempo_map": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "t",
+              "bpm",
+              "time_scale"
+            ],
+            "properties": {
+              "t": {
+                "type": "number",
+                "minimum": 0.0
+              },
+              "bpm": {
+                "type": "number",
+                "minimum": 20.0,
+                "maximum": 260.0
+              },
+              "time_scale": {
+                "type": "number",
+                "minimum": 0.05,
+                "maximum": 4.0
+              }
+            }
+          }
+        },
+        "master": {
+          "type": "object",
+          "required": [
+            "gain",
+            "limiter_drive",
+            "reverb_mix"
+          ],
+          "properties": {
+            "gain": {
+              "type": "number",
+              "minimum": 0.05,
+              "maximum": 1.0
+            },
+            "limiter_drive": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 4.0
+            },
+            "reverb_mix": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 0.8
+            }
+          }
+        },
+        "polyphonic_voices": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "voice_id",
+              "role",
+              "waveform",
+              "detune_cents",
+              "adsr",
+              "filter",
+              "pan",
+              "notes"
+            ],
+            "properties": {
+              "voice_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "pad",
+                  "bass",
+                  "arp",
+                  "lead"
+                ]
+              },
+              "waveform": {
+                "type": "string",
+                "enum": [
+                  "sine",
+                  "triangle",
+                  "sawtooth",
+                  "square",
+                  "super_saw"
+                ]
+              },
+              "detune_cents": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 100.0
+              },
+              "adsr": {
+                "type": "object",
+                "required": [
+                  "a",
+                  "d",
+                  "s",
+                  "r"
+                ],
+                "properties": {
+                  "a": {
+                    "type": "number",
+                    "minimum": 0.001
+                  },
+                  "d": {
+                    "type": "number",
+                    "minimum": 0.001
+                  },
+                  "s": {
+                    "type": "number",
+                    "minimum": 0.0,
+                    "maximum": 1.0
+                  },
+                  "r": {
+                    "type": "number",
+                    "minimum": 0.005
+                  }
+                }
+              },
+              "filter": {
+                "type": "object",
+                "required": [
+                  "type",
+                  "cutoff_hz",
+                  "q"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "lowpass",
+                      "bandpass",
+                      "highpass"
+                    ]
+                  },
+                  "cutoff_hz": {
+                    "type": "number",
+                    "minimum": 40.0,
+                    "maximum": 20000.0
+                  },
+                  "q": {
+                    "type": "number",
+                    "minimum": 0.1,
+                    "maximum": 20.0
+                  }
+                }
+              },
+              "pan": {
+                "type": "number",
+                "minimum": -1.0,
+                "maximum": 1.0
+              },
+              "notes": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "t",
+                    "dur",
+                    "freq_hz",
+                    "vel"
+                  ],
+                  "properties": {
+                    "t": {
+                      "type": "number",
+                      "minimum": 0.0
+                    },
+                    "dur": {
+                      "type": "number",
+                      "minimum": 0.01
+                    },
+                    "freq_hz": {
+                      "type": "number",
+                      "minimum": 20.0,
+                      "maximum": 16000.0
+                    },
+                    "vel": {
+                      "type": "number",
+                      "minimum": 0.0,
+                      "maximum": 1.0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "foley_cues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "cue_id",
+              "t",
+              "dur",
+              "model",
+              "freq_hz",
+              "pan",
+              "gain",
+              "seed"
+            ],
+            "properties": {
+              "cue_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "t": {
+                "type": "number",
+                "minimum": 0.0
+              },
+              "dur": {
+                "type": "number",
+                "minimum": 0.01
+              },
+              "model": {
+                "type": "string",
+                "enum": [
+                  "karplus_strong",
+                  "modal_bar",
+                  "split_flap",
+                  "whoosh_svf",
+                  "kick_membrane",
+                  "welding_arc"
+                ]
+              },
+              "freq_hz": {
+                "type": "number",
+                "minimum": 20.0,
+                "maximum": 16000.0
+              },
+              "freq_end_hz": {
+                "type": "number",
+                "minimum": 20.0,
+                "maximum": 16000.0
+              },
+              "damping": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 10.0
+              },
+              "brightness": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 1.0
+              },
+              "q": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 24.0
+              },
+              "pan": {
+                "type": "number",
+                "minimum": -1.0,
+                "maximum": 1.0
+              },
+              "gain": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 1.0
+              },
+              "seed": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "filter_sweeps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "t0",
+              "t1",
+              "bus",
+              "type",
+              "f0_hz",
+              "f1_hz",
+              "q"
+            ],
+            "properties": {
+              "t0": {
+                "type": "number",
+                "minimum": 0.0
+              },
+              "t1": {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              "bus": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "lowpass",
+                  "bandpass",
+                  "highpass"
+                ]
+              },
+              "f0_hz": {
+                "type": "number",
+                "minimum": 40.0,
+                "maximum": 20000.0
+              },
+              "f1_hz": {
+                "type": "number",
+                "minimum": 40.0,
+                "maximum": 20000.0
+              },
+              "q": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 20.0
+              }
+            }
+          }
+        }
+      }
+    },
+    "director_api": {
+      "type": "object",
+      "required": [
+        "global_name",
+        "methods"
+      ],
+      "properties": {
+        "global_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "methods": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "canonical_eval_timestamps": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "t",
+          "section",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "t": {
+            "type": "number",
+            "minimum": 0.0
+          },
+          "section": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

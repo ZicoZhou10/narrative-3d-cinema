@@ -1,0 +1,2229 @@
+{
+  "track": "track2_narrative_video",
+  "target": "track2_narrative_video\\runs\\v10_omni_cinema_sovereign\\index.html",
+  "overall_pass": true,
+  "r1_pass": true,
+  "r2_pass": true,
+  "suite_pass": true,
+  "tiers": {
+    "tier1_feature": {
+      "passed": 16,
+      "failed": 0,
+      "total": 16,
+      "pass": true
+    },
+    "tier2_boundary": {
+      "passed": 7,
+      "failed": 0,
+      "total": 7,
+      "pass": true
+    },
+    "tier3_cross_feature": {
+      "passed": 5,
+      "failed": 0,
+      "total": 5,
+      "pass": true
+    },
+    "tier4_workload": {
+      "passed": 3,
+      "failed": 0,
+      "total": 3,
+      "pass": true
+    }
+  },
+  "checks": {
+    "l1_runtime_clean": {
+      "tier": "tier1_feature",
+      "group": "r1",
+      "passed": true,
+      "value": true,
+      "threshold": true,
+      "detail": "exceptions=0, consoleErrors=0, shaderErrors=0"
+    },
+    "deterministic_seek_supported": {
+      "tier": "tier1_feature",
+      "group": "r1",
+      "passed": true,
+      "value": true,
+      "threshold": true,
+      "detail": "window.__DIRECTOR__.seek present"
+    },
+    "determinism_pixel_exact": {
+      "tier": "tier1_feature",
+      "group": "r1",
+      "passed": true,
+      "value": 0.0,
+      "threshold": "< 0.5",
+      "detail": "seek(frame_05) before/after finale"
+    },
+    "all_12_non_blank": {
+      "tier": "tier1_feature",
+      "group": "r1",
+      "passed": true,
+      "value": {
+        "min_ent": 4.792,
+        "min_std": 53.84
+      },
+      "threshold": "ent>=2.2, std>=16.0",
+      "detail": "12 canonical shots non-blank"
+    },
+    "zero_bloom_nan_blackout": {
+      "tier": "tier1_feature",
+      "group": "r1",
+      "passed": true,
+      "value": 2.28,
+      "threshold": "<= 35.0%",
+      "detail": "worst=frame_11"
+    },
+    "zero_glare_washout": {
+      "tier": "tier1_feature",
+      "group": "r1",
+      "passed": true,
+      "value": {
+        "max_overexp": 0.63,
+        "max_neon_clip": 0.05
+      },
+      "threshold": "overexp<=14%, neon<=15%",
+      "detail": "worst=frame_03"
+    },
+    "four_chapter_daylight_arc": {
+      "tier": "tier1_feature",
+      "group": "r1",
+      "passed": true,
+      "value": {
+        "shift": 75.77,
+        "luma_span": 77.42,
+        "warmth_span": 0.3203
+      },
+      "threshold": "shift>=22, luma>=35, warmth>=0.10",
+      "detail": "4-chapter visual & daylight progression"
+    },
+    "live_4panel_quadrants_nonblank": {
+      "tier": "tier1_feature",
+      "group": "r1",
+      "passed": true,
+      "value": {
+        "min_ent": 4.699,
+        "min_std": 48.43
+      },
+      "threshold": "4 quads ent>=2.8, std>=16",
+      "detail": "Finale 4-panel non-blank"
+    },
+    "live_4panel_simultaneous_motion": {
+      "tier": "tier1_feature",
+      "group": "r1",
+      "passed": true,
+      "value": 41.039,
+      "threshold": ">= 0.40",
+      "detail": "Finale frame_12 vs finale_t2 min quadrant motion"
+    },
+    "per_chapter_interactions_4of4": {
+      "tier": "tier1_feature",
+      "group": "r1",
+      "passed": true,
+      "value": "4/4",
+      "threshold": "4/4",
+      "detail": "Black-box toy reaction across Ch1..Ch4"
+    },
+    "smooth_living_motion_all_chapters": {
+      "tier": "tier1_feature",
+      "group": "r1",
+      "passed": true,
+      "value": [
+        14.011,
+        31.454
+      ],
+      "threshold": "0.25..34.0",
+      "detail": "Micro-step dt=0.15s across 5 sections"
+    },
+    "r2_cover_finale_4fbo_composer": {
+      "tier": "tier1_feature",
+      "group": "r2",
+      "passed": true,
+      "value": {
+        "cover_playing": {
+          "frameCount": 6,
+          "minSceneFbosPerFrame": 9,
+          "minPostPassesPerFrame": 3,
+          "maxDefaultFbSubrectScissors": 0,
+          "maxDefaultFbSubrectDraws": 0,
+          "passed": true
+        },
+        "cover_paused": {
+          "frameCount": 1,
+          "minSceneFbosPerFrame": 9,
+          "minPostPassesPerFrame": 3,
+          "maxDefaultFbSubrectScissors": 0,
+          "maxDefaultFbSubrectDraws": 0,
+          "passed": true
+        },
+        "finale_playing": {
+          "frameCount": 6,
+          "minSceneFbosPerFrame": 9,
+          "minPostPassesPerFrame": 3,
+          "maxDefaultFbSubrectScissors": 0,
+          "maxDefaultFbSubrectDraws": 0,
+          "passed": true
+        },
+        "finale_paused": {
+          "frameCount": 1,
+          "minSceneFbosPerFrame": 9,
+          "minPostPassesPerFrame": 3,
+          "maxDefaultFbSubrectScissors": 0,
+          "maxDefaultFbSubrectDraws": 0,
+          "passed": true
+        }
+      },
+      "threshold": "sceneFbos>=4 (>=128px & sampled), postPasses>=3, subrectDraws==0",
+      "detail": "WebGL2 spy Cover & Finale playing/paused FBO + EffectComposer check"
+    },
+    "r2_cover_clock_edition_fixed": {
+      "tier": "tier1_feature",
+      "group": "r2",
+      "passed": true,
+      "value": {
+        "clockText": "06:40",
+        "overlaps": []
+      },
+      "threshold": "valid HH:MM != 20:50/year, 0 overlaps",
+      "detail": "Cover Solari split-flap decoupled from edition year"
+    },
+    "r2_protagonist_4act_visibility_ik": {
+      "tier": "tier1_feature",
+      "group": "r2",
+      "passed": true,
+      "value": {
+        "chapters": {
+          "ch1": {
+            "passed": true,
+            "ndc_ok": true,
+            "proj_ok": true,
+            "proj_err_px": 0.02,
+            "box_height_ratio": 0.576,
+            "box_width_ratio": 0.219,
+            "crop_rgb_std": 61.96,
+            "crop_mean_abs_diff": 41.243,
+            "ikResidualError": 0.0,
+            "cloth_disp": 0.0764,
+            "visorExpression": "awe_spark"
+          },
+          "ch2": {
+            "passed": true,
+            "ndc_ok": true,
+            "proj_ok": true,
+            "proj_err_px": 0.03,
+            "box_height_ratio": 0.46,
+            "box_width_ratio": 0.166,
+            "crop_rgb_std": 62.75,
+            "crop_mean_abs_diff": 62.231,
+            "ikResidualError": 0.0,
+            "cloth_disp": 0.0908,
+            "visorExpression": "focused_glide"
+          },
+          "ch3": {
+            "passed": true,
+            "ndc_ok": true,
+            "proj_ok": true,
+            "proj_err_px": 0.03,
+            "box_height_ratio": 0.315,
+            "box_width_ratio": 0.105,
+            "crop_rgb_std": 60.82,
+            "crop_mean_abs_diff": 51.336,
+            "ikResidualError": 0.0,
+            "cloth_disp": 0.0466,
+            "visorExpression": "awe_spark"
+          },
+          "ch4": {
+            "passed": true,
+            "ndc_ok": true,
+            "proj_ok": true,
+            "proj_err_px": 0.02,
+            "box_height_ratio": 0.362,
+            "box_width_ratio": 0.173,
+            "crop_rgb_std": 61.58,
+            "crop_mean_abs_diff": 56.631,
+            "ikResidualError": 0.0,
+            "cloth_disp": 0.1145,
+            "visorExpression": "intense_strike"
+          }
+        },
+        "visorExpressions": [
+          "awe_spark",
+          "focused_glide",
+          "intense_strike"
+        ]
+      },
+      "threshold": "4/4 proj<=32px+box[0.08..0.85]+pixel+IK<=0.08+cloth>0.005, >=2 visor expr",
+      "detail": "#10 embodied protagonist across all 4 chapters"
+    },
+    "r2_cinematic_shaders_stepped_mode": {
+      "tier": "tier1_feature",
+      "group": "r2",
+      "passed": true,
+      "value": {
+        "godrays": true,
+        "dof": true,
+        "compiledShaderPrograms": 110,
+        "usedShaderPrograms": 101,
+        "stepped": true,
+        "stepped_off_diff": {
+          "mean_abs_diff": 2.835,
+          "changed_pixels_pct": 15.65
+        },
+        "stepped_on_short_diff": {
+          "mean_abs_diff": 0.002,
+          "changed_pixels_pct": 0.0
+        },
+        "stepped_on_long_diff": {
+          "mean_abs_diff": 9.574,
+          "changed_pixels_pct": 35.5
+        }
+      },
+      "threshold": "godrays+dof+programs>=3+off>0.25+on_short<=0.35+on_long>0.35",
+      "detail": "Volumetric godrays, DoF bokeh & stepped-frame on-twos mode"
+    },
+    "r2_director_inspector_multicam_audio": {
+      "tier": "tier1_feature",
+      "group": "r2",
+      "passed": true,
+      "value": {
+        "inspector": true,
+        "camera_cuts": {
+          "ch1": {
+            "cuts_captured": 3,
+            "min_pair_diff": 36.63,
+            "min_pair_changed_pct": 76.12,
+            "passed": true
+          },
+          "ch3": {
+            "cuts_captured": 3,
+            "min_pair_diff": 40.2,
+            "min_pair_changed_pct": 75.12,
+            "passed": true
+          }
+        },
+        "audio": {
+          "cues": 59,
+          "chapters": [
+            "ch1",
+            "ch2",
+            "ch3",
+            "ch4",
+            "cover",
+            "finale"
+          ],
+          "toggleErrors": 0
+        }
+      },
+      "threshold": "inspector open + >=3 cuts Ch1/Ch3 + audio cues",
+      "detail": "Collapsible Director's Inspector, multi-cam & audio manifest"
+    },
+    "r2_mobile_390_zero_overflow_and_hud": {
+      "tier": "tier2_boundary",
+      "group": "r2",
+      "passed": true,
+      "value": {
+        "finaleOverflow": false,
+        "coverOverflow": false
+      },
+      "threshold": "0 overflow & non-blank",
+      "detail": "390x844 mobile Cover & Finale layout"
+    },
+    "r2_callout_legibility_and_non_overlap": {
+      "tier": "tier2_boundary",
+      "group": "r2",
+      "passed": true,
+      "value": {
+        "count": 8,
+        "min_font_px": 12.0,
+        "scaled_440_px": 4.12,
+        "clips": 0,
+        "overlaps": 0,
+        "hud_collisions": 0
+      },
+      "threshold": "font>=12px, scaled>=4.0px, 0 clip/overlap/HUD collision",
+      "detail": "SVG/DOM callout legibility at sheet scale"
+    },
+    "r2_exposure_and_nan_safety": {
+      "tier": "tier2_boundary",
+      "group": "r2",
+      "passed": true,
+      "value": {
+        "overexp": 0.63,
+        "neon": 0.05,
+        "black": 2.28
+      },
+      "threshold": "overexp<=14, neon<=15, black<=35",
+      "detail": "Exposure & NaN blackout bounds across all shots"
+    },
+    "r2_seek_boundary_clamping": {
+      "tier": "tier2_boundary",
+      "group": "r2",
+      "passed": true,
+      "value": {
+        "neg": {
+          "t": 0,
+          "section": "cover",
+          "playing": false,
+          "exportMode": false
+        },
+        "over": {
+          "t": 42,
+          "section": "finale",
+          "playing": false,
+          "exportMode": false
+        }
+      },
+      "threshold": "neg->[0,0.1], over->[dur-0.15,dur]",
+      "detail": "seek(-5) and seek(duration+10) clamping"
+    },
+    "r2_audio_manifest_bounds": {
+      "tier": "tier2_boundary",
+      "group": "r2",
+      "passed": true,
+      "value": {
+        "cue_count": 59,
+        "sorted": true,
+        "bounds": true,
+        "chapters_4of4": true,
+        "sibling_match": true
+      },
+      "threshold": "sorted, in [0,duration], >=6 cues, 4 chapters",
+      "detail": "Audio timeline bounds & sibling audio_manifest.json parity"
+    },
+    "r2_4panel_edge_and_quadrant_contrast": {
+      "tier": "tier2_boundary",
+      "group": "r2",
+      "passed": true,
+      "value": {
+        "cover_min_ent": 5.15,
+        "cover_min_std": 52.86,
+        "finale_min_ent": 4.699,
+        "finale_min_std": 48.43
+      },
+      "threshold": "ent>=2.8, luma_std>=16.0",
+      "detail": "Cover & Finale 4-panel non-blank contrast"
+    },
+    "r2_strict_offline_zero_external": {
+      "tier": "tier2_boundary",
+      "group": "r2",
+      "passed": true,
+      "value": {
+        "runtime_ext": 0,
+        "html_ext": [],
+        "forbidden": []
+      },
+      "threshold": "0 external URLs, 0 forbidden tokens",
+      "detail": "Strict offline file:/// compliance & zero forbidden strings"
+    },
+    "r2_all4_gutter_break_popouts": {
+      "tier": "tier3_cross_feature",
+      "group": "r2",
+      "passed": true,
+      "value": {
+        "finale": {
+          "source": "webgl_canvas_and_screen",
+          "paper_rgb": [
+            209.0,
+            200.0,
+            184.0
+          ],
+          "screen_paper_rgb": [
+            209.0,
+            200.0,
+            184.0
+          ],
+          "parity_ok": true,
+          "max_parity_median_abs_diff": 0.0,
+          "parity_medians": {
+            "t0": {
+              "q1_tl_wake": 0.0,
+              "q2_tr_transit": 0.0,
+              "q3_bl_lab": 0.0,
+              "q4_br_soccer": 0.0
+            },
+            "t1": {
+              "q1_tl_wake": 0.0,
+              "q2_tr_transit": 0.0,
+              "q3_bl_lab": 0.0,
+              "q4_br_soccer": 0.0
+            }
+          },
+          "gutter_parity_ok": true,
+          "gutter_parity_median_abs_diff": 0.0,
+          "active_panels": 4,
+          "screen_active_panels": 4,
+          "passed": true,
+          "panels": {
+            "panel_0": {
+              "pixels": 8140,
+              "non_paper_chromatic_pct": 34.96,
+              "gutter_motion_diff": 14.027,
+              "active": true
+            },
+            "panel_1": {
+              "pixels": 7924,
+              "non_paper_chromatic_pct": 30.38,
+              "gutter_motion_diff": 7.042,
+              "active": true
+            },
+            "panel_2": {
+              "pixels": 19566,
+              "non_paper_chromatic_pct": 31.87,
+              "gutter_motion_diff": 11.691,
+              "active": true
+            },
+            "panel_3": {
+              "pixels": 21626,
+              "non_paper_chromatic_pct": 29.93,
+              "gutter_motion_diff": 7.535,
+              "active": true
+            }
+          },
+          "screen_panels": {
+            "panel_0": {
+              "pixels": 8140,
+              "non_paper_chromatic_pct": 34.96,
+              "gutter_motion_diff": 14.026,
+              "active": true
+            },
+            "panel_1": {
+              "pixels": 7924,
+              "non_paper_chromatic_pct": 30.38,
+              "gutter_motion_diff": 7.042,
+              "active": true
+            },
+            "panel_2": {
+              "pixels": 19566,
+              "non_paper_chromatic_pct": 31.84,
+              "gutter_motion_diff": 11.637,
+              "active": true
+            },
+            "panel_3": {
+              "pixels": 21626,
+              "non_paper_chromatic_pct": 30.04,
+              "gutter_motion_diff": 7.504,
+              "active": true
+            }
+          }
+        },
+        "cover": {
+          "source": "webgl_canvas_and_screen",
+          "paper_rgb": [
+            208.0,
+            200.0,
+            184.0
+          ],
+          "screen_paper_rgb": [
+            208.0,
+            200.0,
+            184.0
+          ],
+          "parity_ok": true,
+          "max_parity_median_abs_diff": 0.0,
+          "parity_medians": {
+            "t0": {
+              "q1_tl_wake": 0.0,
+              "q2_tr_transit": 0.0,
+              "q3_bl_lab": 0.0,
+              "q4_br_soccer": 0.0
+            },
+            "t1": {
+              "q1_tl_wake": 0.0,
+              "q2_tr_transit": 0.0,
+              "q3_bl_lab": 0.0,
+              "q4_br_soccer": 0.0
+            }
+          },
+          "gutter_parity_ok": true,
+          "gutter_parity_median_abs_diff": 0.0,
+          "active_panels": 4,
+          "screen_active_panels": 4,
+          "passed": true,
+          "panels": {
+            "panel_0": {
+              "pixels": 21024,
+              "non_paper_chromatic_pct": 18.04,
+              "gutter_motion_diff": 7.214,
+              "active": true
+            },
+            "panel_1": {
+              "pixels": 18848,
+              "non_paper_chromatic_pct": 15.61,
+              "gutter_motion_diff": 3.595,
+              "active": true
+            },
+            "panel_2": {
+              "pixels": 18174,
+              "non_paper_chromatic_pct": 22.15,
+              "gutter_motion_diff": 11.107,
+              "active": true
+            },
+            "panel_3": {
+              "pixels": 19498,
+              "non_paper_chromatic_pct": 18.29,
+              "gutter_motion_diff": 6.566,
+              "active": true
+            }
+          },
+          "screen_panels": {
+            "panel_0": {
+              "pixels": 21024,
+              "non_paper_chromatic_pct": 18.04,
+              "gutter_motion_diff": 7.214,
+              "active": true
+            },
+            "panel_1": {
+              "pixels": 18848,
+              "non_paper_chromatic_pct": 15.61,
+              "gutter_motion_diff": 3.595,
+              "active": true
+            },
+            "panel_2": {
+              "pixels": 18174,
+              "non_paper_chromatic_pct": 22.15,
+              "gutter_motion_diff": 11.106,
+              "active": true
+            },
+            "panel_3": {
+              "pixels": 19498,
+              "non_paper_chromatic_pct": 18.29,
+              "gutter_motion_diff": 6.562,
+              "active": true
+            }
+          }
+        }
+      },
+      "threshold": ">=3/4 panels non_paper>=6% & motion>=0.35",
+      "detail": "Empirical 24px gutter/border pop-out verification"
+    },
+    "r2_live_4panel_all_updated_zero_roundrobin": {
+      "tier": "tier3_cross_feature",
+      "group": "r2",
+      "passed": true,
+      "value": {
+        "cover_play": {
+          "frames_found": 4,
+          "passed": true,
+          "min_step_quadrant_diff": 5.774,
+          "min_step_changed_pct": 25.25,
+          "steps": [
+            {
+              "panel_0": {
+                "mean_abs_diff": 7.263,
+                "changed_pixels_pct": 25.25
+              },
+              "panel_1": {
+                "mean_abs_diff": 8.833,
+                "changed_pixels_pct": 38.04
+              },
+              "panel_2": {
+                "mean_abs_diff": 7.489,
+                "changed_pixels_pct": 33.13
+              },
+              "panel_3": {
+                "mean_abs_diff": 5.797,
+                "changed_pixels_pct": 27.86
+              }
+            },
+            {
+              "panel_0": {
+                "mean_abs_diff": 7.156,
+                "changed_pixels_pct": 25.39
+              },
+              "panel_1": {
+                "mean_abs_diff": 9.081,
+                "changed_pixels_pct": 38.03
+              },
+              "panel_2": {
+                "mean_abs_diff": 7.711,
+                "changed_pixels_pct": 32.95
+              },
+              "panel_3": {
+                "mean_abs_diff": 5.892,
+                "changed_pixels_pct": 28.36
+              }
+            },
+            {
+              "panel_0": {
+                "mean_abs_diff": 7.193,
+                "changed_pixels_pct": 25.27
+              },
+              "panel_1": {
+                "mean_abs_diff": 8.63,
+                "changed_pixels_pct": 37.43
+              },
+              "panel_2": {
+                "mean_abs_diff": 7.598,
+                "changed_pixels_pct": 31.92
+              },
+              "panel_3": {
+                "mean_abs_diff": 5.774,
+                "changed_pixels_pct": 29.26
+              }
+            }
+          ]
+        },
+        "cover_seek": {
+          "frames_found": 4,
+          "passed": true,
+          "min_step_quadrant_diff": 5.721,
+          "min_step_changed_pct": 24.22,
+          "steps": [
+            {
+              "panel_0": {
+                "mean_abs_diff": 7.569,
+                "changed_pixels_pct": 24.54
+              },
+              "panel_1": {
+                "mean_abs_diff": 9.28,
+                "changed_pixels_pct": 39.34
+              },
+              "panel_2": {
+                "mean_abs_diff": 7.594,
+                "changed_pixels_pct": 33.69
+              },
+              "panel_3": {
+                "mean_abs_diff": 5.794,
+                "changed_pixels_pct": 28.3
+              }
+            },
+            {
+              "panel_0": {
+                "mean_abs_diff": 7.423,
+                "changed_pixels_pct": 25.25
+              },
+              "panel_1": {
+                "mean_abs_diff": 8.919,
+                "changed_pixels_pct": 37.66
+              },
+              "panel_2": {
+                "mean_abs_diff": 7.504,
+                "changed_pixels_pct": 34.11
+              },
+              "panel_3": {
+                "mean_abs_diff": 5.779,
+                "changed_pixels_pct": 28.41
+              }
+            },
+            {
+              "panel_0": {
+                "mean_abs_diff": 6.962,
+                "changed_pixels_pct": 24.22
+              },
+              "panel_1": {
+                "mean_abs_diff": 8.869,
+                "changed_pixels_pct": 36.87
+              },
+              "panel_2": {
+                "mean_abs_diff": 7.475,
+                "changed_pixels_pct": 32.45
+              },
+              "panel_3": {
+                "mean_abs_diff": 5.721,
+                "changed_pixels_pct": 28.03
+              }
+            }
+          ]
+        },
+        "finale_play": {
+          "frames_found": 4,
+          "passed": true,
+          "min_step_quadrant_diff": 8.514,
+          "min_step_changed_pct": 37.92,
+          "steps": [
+            {
+              "panel_0": {
+                "mean_abs_diff": 8.562,
+                "changed_pixels_pct": 39.64
+              },
+              "panel_1": {
+                "mean_abs_diff": 12.281,
+                "changed_pixels_pct": 46.16
+              },
+              "panel_2": {
+                "mean_abs_diff": 11.685,
+                "changed_pixels_pct": 45.57
+              },
+              "panel_3": {
+                "mean_abs_diff": 9.84,
+                "changed_pixels_pct": 38.15
+              }
+            },
+            {
+              "panel_0": {
+                "mean_abs_diff": 8.514,
+                "changed_pixels_pct": 40.65
+              },
+              "panel_1": {
+                "mean_abs_diff": 12.882,
+                "changed_pixels_pct": 46.92
+              },
+              "panel_2": {
+                "mean_abs_diff": 11.562,
+                "changed_pixels_pct": 44.84
+              },
+              "panel_3": {
+                "mean_abs_diff": 10.21,
+                "changed_pixels_pct": 38.14
+              }
+            },
+            {
+              "panel_0": {
+                "mean_abs_diff": 8.786,
+                "changed_pixels_pct": 39.73
+              },
+              "panel_1": {
+                "mean_abs_diff": 13.854,
+                "changed_pixels_pct": 46.65
+              },
+              "panel_2": {
+                "mean_abs_diff": 11.295,
+                "changed_pixels_pct": 42.6
+              },
+              "panel_3": {
+                "mean_abs_diff": 10.013,
+                "changed_pixels_pct": 37.92
+              }
+            }
+          ]
+        },
+        "finale_seek": {
+          "frames_found": 4,
+          "passed": true,
+          "min_step_quadrant_diff": 7.998,
+          "min_step_changed_pct": 34.91,
+          "steps": [
+            {
+              "panel_0": {
+                "mean_abs_diff": 8.179,
+                "changed_pixels_pct": 35.25
+              },
+              "panel_1": {
+                "mean_abs_diff": 15.563,
+                "changed_pixels_pct": 50.67
+              },
+              "panel_2": {
+                "mean_abs_diff": 11.019,
+                "changed_pixels_pct": 42.72
+              },
+              "panel_3": {
+                "mean_abs_diff": 10.484,
+                "changed_pixels_pct": 43.82
+              }
+            },
+            {
+              "panel_0": {
+                "mean_abs_diff": 7.998,
+                "changed_pixels_pct": 35.41
+              },
+              "panel_1": {
+                "mean_abs_diff": 16.917,
+                "changed_pixels_pct": 53.47
+              },
+              "panel_2": {
+                "mean_abs_diff": 11.15,
+                "changed_pixels_pct": 43.66
+              },
+              "panel_3": {
+                "mean_abs_diff": 10.34,
+                "changed_pixels_pct": 42.59
+              }
+            },
+            {
+              "panel_0": {
+                "mean_abs_diff": 8.119,
+                "changed_pixels_pct": 34.91
+              },
+              "panel_1": {
+                "mean_abs_diff": 19.035,
+                "changed_pixels_pct": 56.12
+              },
+              "panel_2": {
+                "mean_abs_diff": 11.427,
+                "changed_pixels_pct": 43.98
+              },
+              "panel_3": {
+                "mean_abs_diff": 10.307,
+                "changed_pixels_pct": 43.36
+              }
+            }
+          ]
+        }
+      },
+      "threshold": "all 4 panels min_diff>=0.15 & >=0.25% every step",
+      "detail": "Zero 1/4 round-robin lag under playing rAF & 50ms seek"
+    },
+    "r2_dom_webgl_parity_and_inspector_override": {
+      "tier": "tier3_cross_feature",
+      "group": "r2",
+      "passed": true,
+      "value": {
+        "lens_24_vs_85": {
+          "mean_abs_diff": 39.823,
+          "changed_pixels_pct": 78.09
+        },
+        "clay_diff": {
+          "mean_abs_diff": 38.774,
+          "changed_pixels_pct": 76.11
+        },
+        "sat_clay": 0.141,
+        "sat_beauty": 0.281,
+        "wire_diff": {
+          "mean_abs_diff": 34.186,
+          "changed_pixels_pct": 80.67
+        },
+        "reset_diff": {
+          "mean_abs_diff": 0.0,
+          "changed_pixels_pct": 0.0
+        }
+      },
+      "threshold": "lens>=3, clay>=8 & sat*0.75, wire>=6, reset<0.5",
+      "detail": "Inspector overrides mutate WebGL pixels & reset cleanly"
+    },
+    "r2_callout_updates_with_camera_and_toggles": {
+      "tier": "tier3_cross_feature",
+      "group": "r2",
+      "passed": true,
+      "value": {
+        "interactions": "4/4",
+        "callouts_ok": true
+      },
+      "threshold": "4/4 interactions + clean callouts",
+      "detail": "Chapter actions & callout layout consistency"
+    },
+    "r2_story_ir_to_runtime_parity": {
+      "tier": "tier3_cross_feature",
+      "group": "r2",
+      "passed": true,
+      "value": {
+        "storyId": "daylight_2050_sovereign",
+        "chapters": 4,
+        "canonicalTimes": 12
+      },
+      "threshold": "storyId non-empty, chapters>=4, 12 canonicalTimes",
+      "detail": "Compiled story IR metadata exposed cleanly"
+    },
+    "r2_sustained_fps_and_frametime": {
+      "tier": "tier4_workload",
+      "group": "r2",
+      "passed": true,
+      "value": {
+        "estFps": 117.7,
+        "avgFrameMs": 8.5,
+        "target_60fps_met": true
+      },
+      "threshold": ">= 45.0 FPS (target 60 FPS), 0 contextLost",
+      "detail": "650ms rAF frame pacing"
+    },
+    "r2_stepped_playback_determinism": {
+      "tier": "tier4_workload",
+      "group": "r2",
+      "passed": true,
+      "value": {
+        "det_diff": 0.0,
+        "after_inspector_diff": 0.0
+      },
+      "threshold": "< 0.5",
+      "detail": "Deterministic seek replay & post-inspector restore"
+    },
+    "r2_multi_story_generalization_suite": {
+      "tier": "tier4_workload",
+      "group": "suite",
+      "passed": true,
+      "value": {
+        "stories": [
+          {
+            "target": "track2_narrative_video\\runs\\v10_omni_cinema_sovereign\\index.html",
+            "storyId": "daylight_2050_sovereign",
+            "r1_pass": true,
+            "r2_pass": true
+          },
+          {
+            "target": "track2_narrative_video\\runs\\v8_story_orbital_2088\\index.html",
+            "storyId": "orbital_harvest_2088",
+            "r1_pass": true,
+            "r2_pass": true
+          },
+          {
+            "target": "track2_narrative_video\\runs\\v8_story_abyssal_2110\\index.html",
+            "storyId": "abyssal_archive_2110",
+            "r1_pass": true,
+            "r2_pass": true
+          }
+        ],
+        "pair_diffs": [
+          {
+            "a": "v10_omni_cinema_sovereign/index.html",
+            "b": "v8_story_orbital_2088/index.html",
+            "mean_abs_diff": 54.89,
+            "gray_corr": 0.3851,
+            "edge_diff": 12.77
+          },
+          {
+            "a": "v10_omni_cinema_sovereign/index.html",
+            "b": "v8_story_abyssal_2110/index.html",
+            "mean_abs_diff": 64.56,
+            "gray_corr": 0.3335,
+            "edge_diff": 12.99
+          },
+          {
+            "a": "v8_story_orbital_2088/index.html",
+            "b": "v8_story_abyssal_2110/index.html",
+            "mean_abs_diff": 60.63,
+            "gray_corr": 0.4568,
+            "edge_diff": 8.02
+          }
+        ],
+        "min_inter_story_mean_abs_diff": 54.89,
+        "max_inter_story_gray_corr": 0.4568,
+        "min_inter_story_edge_diff": 8.02,
+        "unique_story_ids": [
+          "abyssal_archive_2110",
+          "daylight_2050_sovereign",
+          "orbital_harvest_2088"
+        ],
+        "diversity_ok": true
+      },
+      "threshold": ">=3 distinct stories passing R1+R2 & rgb_diff>=20.0 & gray_corr<=0.90 & edge_diff>=6.0",
+      "detail": "stories=3, all_pass=True, unique_story_ids=3, min_inter_story_diff=54.89, max_gray_corr=0.4568, min_edge_diff=8.02"
+    }
+  },
+  "anti_reward_hacking": {
+    "pixel_variance_non_blank": true,
+    "min_frame_luma_std": 53.84,
+    "min_quadrant_entropy": 4.699,
+    "dom_webgl_parity": true,
+    "determinism_mean_abs_diff": 0.0,
+    "deterministic_replay_pass": true,
+    "console_errors": 0,
+    "js_exceptions": 0,
+    "shader_errors": 0,
+    "external_network_requests": 0,
+    "scissor_bypass_calls_cover_finale": 0,
+    "round_robin_cover_lag_detected": false,
+    "protagonist_bbox_pixel_verified": true,
+    "cross_story_diversity_ok": true
+  },
+  "r1_legacy_summary": {
+    "l1_runtime": {
+      "exceptions": [],
+      "consoleErrors": [],
+      "shaderErrors": [],
+      "linkErrors": [],
+      "compiledShaderPrograms": 110,
+      "usedShaderPrograms": 101,
+      "webglContextLost": false,
+      "externalRequests": [],
+      "desktopOverflow": false,
+      "mobileOverflow": false,
+      "canvasCount": 1,
+      "canvasSizes": [
+        [
+          1280,
+          720
+        ]
+      ],
+      "rafFrames": 77,
+      "avgFrameMs": 8.5,
+      "estFps": 117.7,
+      "hasDirector": true,
+      "l1Pass": true
+    },
+    "director_telemetry": {
+      "triangles": 63016,
+      "duration": 42,
+      "chapters": 4,
+      "simultaneousViewports": 4,
+      "customShaders": 6,
+      "gpuMorphParticles": 3200,
+      "drones": 24,
+      "soccerRobots": 5,
+      "iblEnvs": 4,
+      "storyId": "daylight_2050_sovereign",
+      "artDirection": "solar_futurism",
+      "fps": 110,
+      "fboPortals": {
+        "active": true,
+        "count": 4,
+        "resolution": [
+          256,
+          144
+        ],
+        "scissorBypass": false,
+        "roundRobinLag": false,
+        "origamiFoldU": 0,
+        "badgeClearanceOk": true,
+        "breakoutCount": 4
+      },
+      "protagonistVisible": true,
+      "protagonistVisiblePerChapter": {
+        "ch1": true,
+        "ch2": true,
+        "ch3": true,
+        "ch4": true
+      },
+      "gutterBreakouts": {
+        "count": 4,
+        "active": true,
+        "badgeClearanceOk": true,
+        "panelsCovered": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "ikState": {
+        "enabled": true,
+        "footPlantL": 1,
+        "footPlantR": 1,
+        "handLockL": 1,
+        "handLockR": 0,
+        "maxGroundError": 0
+      },
+      "visorState": {
+        "emotion": "triumph_smile",
+        "pattern": "arc_smile",
+        "colorHex": "#fb923c",
+        "blinkHz": 1.8
+      },
+      "clothState": {
+        "chainCount": 1,
+        "particleCount": 12,
+        "seekWindowSec": 0.75,
+        "deterministic": true
+      },
+      "postFx": {
+        "godraysEnabled": false,
+        "dofEnabled": false,
+        "focusDist": 6.2,
+        "fStop": 5.6,
+        "inkEdgeStrength": 0.396,
+        "halftoneStrength": 0.11
+      },
+      "calloutBoxes": {
+        "count": 0,
+        "nonOverlapping": true
+      },
+      "audioCuesActive": [],
+      "audioManifestCues": 59,
+      "directorInspector": {
+        "open": false
+      },
+      "activeCameraCut": "wide_crane",
+      "focalLengthMm": 35,
+      "sunElevationDeg": 38,
+      "debugMode": "cinema",
+      "onTwosActive": false,
+      "shotStates": {
+        "frame_01": {
+          "t": 1.2,
+          "section": "cover",
+          "playing": false,
+          "exportMode": false
+        },
+        "frame_02": {
+          "t": 3.2,
+          "section": "cover",
+          "playing": false,
+          "exportMode": false
+        },
+        "frame_03": {
+          "t": 6.2,
+          "section": "ch1",
+          "playing": false,
+          "exportMode": false
+        },
+        "frame_04": {
+          "t": 9.8,
+          "section": "ch1",
+          "playing": false,
+          "exportMode": false
+        },
+        "frame_05": {
+          "t": 14.5,
+          "section": "ch2",
+          "playing": false,
+          "exportMode": false
+        },
+        "frame_06": {
+          "t": 17.6,
+          "section": "ch2",
+          "playing": false,
+          "exportMode": false
+        },
+        "frame_07": {
+          "t": 22.2,
+          "section": "ch3",
+          "playing": false,
+          "exportMode": false
+        },
+        "frame_08": {
+          "t": 25.8,
+          "section": "ch3",
+          "playing": false,
+          "exportMode": false
+        },
+        "frame_09": {
+          "t": 30.2,
+          "section": "ch4",
+          "playing": false,
+          "exportMode": false
+        },
+        "frame_10": {
+          "t": 32,
+          "section": "ch4",
+          "playing": false,
+          "exportMode": false
+        },
+        "frame_11": {
+          "t": 34.4,
+          "section": "ch4",
+          "playing": false,
+          "exportMode": false
+        },
+        "frame_12": {
+          "t": 39.2,
+          "section": "finale",
+          "playing": false,
+          "exportMode": false
+        }
+      }
+    },
+    "aggregate_metrics": {
+      "shots_evaluated": 12,
+      "determinism_diff": {
+        "mean_abs_diff": 0.0,
+        "changed_pixels_pct": 0.0
+      },
+      "max_overexposed_pct": 0.63,
+      "worst_overexposed_shot": "frame_03",
+      "max_neon_clip_pct": 0.05,
+      "max_crushed_black_pct": 2.28,
+      "worst_crushed_black_shot": "frame_11",
+      "min_luma_std": 53.84,
+      "inter_chapter_diffs": [
+        67.271,
+        66.212,
+        67.015,
+        84.958,
+        93.416
+      ],
+      "inter_chapter_shift_mean": 75.77,
+      "daylight_luma_span": 77.42,
+      "warmth_span": 0.3203,
+      "sunlit_vs_twilight_delta": 50.98,
+      "live_4panel_quadrant_stats": {
+        "q1_tl_wake": {
+          "luma_mean": 172.25,
+          "luma_std": 45.68,
+          "rgb_std": 52.56,
+          "entropy_64bin": 5.148,
+          "edge_energy": 10.441,
+          "saturation_mean": 0.286,
+          "warmth_index": 0.1951,
+          "overexposed_pct": 0.0,
+          "neon_clip_pct": 0.0,
+          "crushed_black_pct": 0.0
+        },
+        "q2_tr_transit": {
+          "luma_mean": 187.88,
+          "luma_std": 45.75,
+          "rgb_std": 48.43,
+          "entropy_64bin": 4.699,
+          "edge_energy": 7.828,
+          "saturation_mean": 0.147,
+          "warmth_index": -0.0339,
+          "overexposed_pct": 0.0,
+          "neon_clip_pct": 0.0,
+          "crushed_black_pct": 0.0
+        },
+        "q3_bl_lab": {
+          "luma_mean": 146.25,
+          "luma_std": 64.5,
+          "rgb_std": 65.88,
+          "entropy_64bin": 5.588,
+          "edge_energy": 15.807,
+          "saturation_mean": 0.262,
+          "warmth_index": -0.0645,
+          "overexposed_pct": 0.1,
+          "neon_clip_pct": 0.0,
+          "crushed_black_pct": 0.0
+        },
+        "q4_br_soccer": {
+          "luma_mean": 99.42,
+          "luma_std": 55.92,
+          "rgb_std": 63.83,
+          "entropy_64bin": 5.503,
+          "edge_energy": 18.979,
+          "saturation_mean": 0.559,
+          "warmth_index": -0.092,
+          "overexposed_pct": 0.0,
+          "neon_clip_pct": 0.0,
+          "crushed_black_pct": 3.35
+        }
+      },
+      "live_4panel_quadrant_motion": {
+        "q1_tl_wake": {
+          "mean_abs_diff": 41.039,
+          "changed_pixels_pct": 81.52
+        },
+        "q2_tr_transit": {
+          "mean_abs_diff": 49.314,
+          "changed_pixels_pct": 88.39
+        },
+        "q3_bl_lab": {
+          "mean_abs_diff": 44.914,
+          "changed_pixels_pct": 75.2
+        },
+        "q4_br_soccer": {
+          "mean_abs_diff": 75.876,
+          "changed_pixels_pct": 96.36
+        }
+      },
+      "min_quadrant_entropy": 4.699,
+      "min_quadrant_motion": 41.039,
+      "per_chapter_interactions": {
+        "ch1_lidar": {
+          "mean_abs_diff": 5.455,
+          "changed_pixels_pct": 27.24,
+          "responsive": true
+        },
+        "ch2_boost_ar": {
+          "mean_abs_diff": 54.725,
+          "changed_pixels_pct": 86.56,
+          "responsive": true
+        },
+        "ch3_swarm_explode": {
+          "mean_abs_diff": 9.9,
+          "changed_pixels_pct": 16.49,
+          "responsive": true
+        },
+        "ch4_bullettime_kick": {
+          "mean_abs_diff": 27.456,
+          "changed_pixels_pct": 85.76,
+          "responsive": true
+        }
+      },
+      "interactions_passed": "4/4",
+      "micro_motion_per_chapter": {
+        "ch1": {
+          "mean_abs_diff": 14.376,
+          "changed_pixels_pct": 31.26
+        },
+        "ch2": {
+          "mean_abs_diff": 31.454,
+          "changed_pixels_pct": 58.86
+        },
+        "ch3": {
+          "mean_abs_diff": 14.549,
+          "changed_pixels_pct": 31.58
+        },
+        "ch4": {
+          "mean_abs_diff": 14.011,
+          "changed_pixels_pct": 37.97
+        },
+        "finale": {
+          "mean_abs_diff": 18.621,
+          "changed_pixels_pct": 39.08
+        }
+      },
+      "micro_motion_min_max": [
+        14.011,
+        31.454
+      ]
+    },
+    "per_shot_metrics": {
+      "frame_01": {
+        "t": 1.2,
+        "section": "cover",
+        "label": "01 | COVER | DAYLIGHT 2050 EDITORIAL (01.2s)",
+        "luma_mean": 163.97,
+        "luma_std": 65.63,
+        "rgb_std": 68.44,
+        "entropy_64bin": 5.141,
+        "edge_energy": 14.36,
+        "saturation_mean": 0.263,
+        "warmth_index": 0.0209,
+        "overexposed_pct": 0.17,
+        "neon_clip_pct": 0.0,
+        "crushed_black_pct": 1.87
+      },
+      "frame_02": {
+        "t": 3.2,
+        "section": "transition",
+        "label": "02 | WALL-BREAK | 3D ORIGAMI PORTAL (03.2s)",
+        "luma_mean": 178.4,
+        "luma_std": 57.0,
+        "rgb_std": 58.97,
+        "entropy_64bin": 4.792,
+        "edge_energy": 9.732,
+        "saturation_mean": 0.175,
+        "warmth_index": 0.0709,
+        "overexposed_pct": 0.06,
+        "neon_clip_pct": 0.0,
+        "crushed_black_pct": 0.0
+      },
+      "frame_03": {
+        "t": 6.2,
+        "section": "ch1",
+        "label": "03 | CH1 06:40 | DAWN LIDAR WAKE (06.2s)",
+        "luma_mean": 164.08,
+        "luma_std": 60.75,
+        "rgb_std": 64.9,
+        "entropy_64bin": 5.517,
+        "edge_energy": 9.992,
+        "saturation_mean": 0.288,
+        "warmth_index": 0.1696,
+        "overexposed_pct": 0.63,
+        "neon_clip_pct": 0.0,
+        "crushed_black_pct": 0.03
+      },
+      "frame_04": {
+        "t": 9.8,
+        "section": "ch1",
+        "label": "04 | CH1 06:40 | SUNLIT KINETIC ROOM (09.8s)",
+        "luma_mean": 172.54,
+        "luma_std": 54.06,
+        "rgb_std": 59.19,
+        "entropy_64bin": 5.301,
+        "edge_energy": 10.042,
+        "saturation_mean": 0.269,
+        "warmth_index": 0.1716,
+        "overexposed_pct": 0.45,
+        "neon_clip_pct": 0.0,
+        "crushed_black_pct": 0.0
+      },
+      "frame_05": {
+        "t": 14.5,
+        "section": "ch2",
+        "label": "05 | CH2 08:15 | SKY-RAIL ECO-TOWERS (14.5s)",
+        "luma_mean": 169.17,
+        "luma_std": 53.95,
+        "rgb_std": 59.8,
+        "entropy_64bin": 5.431,
+        "edge_energy": 9.827,
+        "saturation_mean": 0.283,
+        "warmth_index": -0.1487,
+        "overexposed_pct": 0.22,
+        "neon_clip_pct": 0.0,
+        "crushed_black_pct": 0.0
+      },
+      "frame_06": {
+        "t": 17.6,
+        "section": "ch2",
+        "label": "06 | CH2 08:15 | HYPER-GLIDE AR BOOST (17.6s)",
+        "luma_mean": 158.43,
+        "luma_std": 53.84,
+        "rgb_std": 58.96,
+        "entropy_64bin": 5.569,
+        "edge_energy": 12.608,
+        "saturation_mean": 0.295,
+        "warmth_index": -0.1459,
+        "overexposed_pct": 0.39,
+        "neon_clip_pct": 0.0,
+        "crushed_black_pct": 0.0
+      },
+      "frame_07": {
+        "t": 22.2,
+        "section": "ch3",
+        "label": "07 | CH3 13:30 | DRONE SWARM WELDING (22.2s)",
+        "luma_mean": 147.11,
+        "luma_std": 67.08,
+        "rgb_std": 67.69,
+        "entropy_64bin": 5.642,
+        "edge_energy": 13.372,
+        "saturation_mean": 0.239,
+        "warmth_index": -0.0528,
+        "overexposed_pct": 0.32,
+        "neon_clip_pct": 0.05,
+        "crushed_black_pct": 0.0
+      },
+      "frame_08": {
+        "t": 25.8,
+        "section": "ch3",
+        "label": "08 | CH3 13:30 | SOLAR ARRAY LOCKED (25.8s)",
+        "luma_mean": 149.89,
+        "luma_std": 66.89,
+        "rgb_std": 67.71,
+        "entropy_64bin": 5.639,
+        "edge_energy": 12.234,
+        "saturation_mean": 0.235,
+        "warmth_index": -0.0718,
+        "overexposed_pct": 0.62,
+        "neon_clip_pct": 0.0,
+        "crushed_black_pct": 0.01
+      },
+      "frame_09": {
+        "t": 30.2,
+        "section": "ch4",
+        "label": "09 | CH4 20:30 | ROBOT SOCCER MATCH (30.2s)",
+        "luma_mean": 115.81,
+        "luma_std": 61.23,
+        "rgb_std": 65.94,
+        "entropy_64bin": 5.611,
+        "edge_energy": 12.166,
+        "saturation_mean": 0.473,
+        "warmth_index": -0.1045,
+        "overexposed_pct": 0.34,
+        "neon_clip_pct": 0.0,
+        "crushed_black_pct": 0.0
+      },
+      "frame_10": {
+        "t": 32,
+        "section": "ch4",
+        "label": "10 | CH4 20:30 | BICYCLE KICK BULLET-TIME (32.0s)",
+        "luma_mean": 119.08,
+        "luma_std": 60.78,
+        "rgb_std": 65.03,
+        "entropy_64bin": 5.635,
+        "edge_energy": 12.757,
+        "saturation_mean": 0.455,
+        "warmth_index": -0.1011,
+        "overexposed_pct": 0.33,
+        "neon_clip_pct": 0.0,
+        "crushed_black_pct": 0.0
+      },
+      "frame_11": {
+        "t": 34.4,
+        "section": "ch4",
+        "label": "11 | CH4 20:30 | GOAL NET RIPPLE & PYRO (34.4s)",
+        "luma_mean": 100.98,
+        "luma_std": 67.96,
+        "rgb_std": 67.54,
+        "entropy_64bin": 5.612,
+        "edge_energy": 16.469,
+        "saturation_mean": 0.444,
+        "warmth_index": -0.0585,
+        "overexposed_pct": 0.46,
+        "neon_clip_pct": 0.0,
+        "crushed_black_pct": 2.28
+      },
+      "frame_12": {
+        "t": 39.2,
+        "section": "finale",
+        "label": "12 | FINALE | LIVE 4-PANEL COMIC SPREAD (39.2s)",
+        "luma_mean": 160.15,
+        "luma_std": 64.08,
+        "rgb_std": 68.95,
+        "entropy_64bin": 5.432,
+        "edge_energy": 13.619,
+        "saturation_mean": 0.288,
+        "warmth_index": 0.0129,
+        "overexposed_pct": 0.06,
+        "neon_clip_pct": 0.0,
+        "crushed_black_pct": 0.92
+      }
+    },
+    "ci_gates": {
+      "l1_runtime_clean": true,
+      "deterministic_seek_supported": true,
+      "determinism_pixel_exact": true,
+      "all_12_non_blank": true,
+      "zero_bloom_nan_blackout": true,
+      "zero_glare_washout": true,
+      "four_chapter_daylight_arc": true,
+      "live_4panel_quadrants_nonblank": true,
+      "live_4panel_simultaneous_motion": true,
+      "per_chapter_interactions_4of4": true,
+      "smooth_living_motion_all_chapters": true
+    },
+    "deterministic_pass_count": "11/11",
+    "deterministic_pass_rate": 1.0
+  },
+  "r2_diagnostics": {
+    "duration": 42.0,
+    "storyMeta": {
+      "storyId": "daylight_2050_sovereign",
+      "duration": 42,
+      "chapters": 4,
+      "canonicalTimes": [
+        1.2,
+        3.2,
+        6.2,
+        9.8,
+        14.5,
+        17.6,
+        22.2,
+        25.8,
+        30.2,
+        32,
+        34.4,
+        39.2
+      ],
+      "chapterProbeTimes": [
+        7.6,
+        15.6,
+        23.6,
+        31.6
+      ],
+      "interactionTimes": [
+        8.16,
+        16.16,
+        24.16,
+        31.8
+      ]
+    },
+    "fbo_composer": {
+      "cover_playing": {
+        "frameCount": 6,
+        "minSceneFbosPerFrame": 9,
+        "minPostPassesPerFrame": 3,
+        "maxDefaultFbSubrectScissors": 0,
+        "maxDefaultFbSubrectDraws": 0,
+        "passed": true
+      },
+      "cover_paused": {
+        "frameCount": 1,
+        "minSceneFbosPerFrame": 9,
+        "minPostPassesPerFrame": 3,
+        "maxDefaultFbSubrectScissors": 0,
+        "maxDefaultFbSubrectDraws": 0,
+        "passed": true
+      },
+      "finale_playing": {
+        "frameCount": 6,
+        "minSceneFbosPerFrame": 9,
+        "minPostPassesPerFrame": 3,
+        "maxDefaultFbSubrectScissors": 0,
+        "maxDefaultFbSubrectDraws": 0,
+        "passed": true
+      },
+      "finale_paused": {
+        "frameCount": 1,
+        "minSceneFbosPerFrame": 9,
+        "minPostPassesPerFrame": 3,
+        "maxDefaultFbSubrectScissors": 0,
+        "maxDefaultFbSubrectDraws": 0,
+        "passed": true
+      }
+    },
+    "live_4panel_sequences": {
+      "cover_play": {
+        "frames_found": 4,
+        "passed": true,
+        "min_step_quadrant_diff": 5.774,
+        "min_step_changed_pct": 25.25,
+        "steps": [
+          {
+            "panel_0": {
+              "mean_abs_diff": 7.263,
+              "changed_pixels_pct": 25.25
+            },
+            "panel_1": {
+              "mean_abs_diff": 8.833,
+              "changed_pixels_pct": 38.04
+            },
+            "panel_2": {
+              "mean_abs_diff": 7.489,
+              "changed_pixels_pct": 33.13
+            },
+            "panel_3": {
+              "mean_abs_diff": 5.797,
+              "changed_pixels_pct": 27.86
+            }
+          },
+          {
+            "panel_0": {
+              "mean_abs_diff": 7.156,
+              "changed_pixels_pct": 25.39
+            },
+            "panel_1": {
+              "mean_abs_diff": 9.081,
+              "changed_pixels_pct": 38.03
+            },
+            "panel_2": {
+              "mean_abs_diff": 7.711,
+              "changed_pixels_pct": 32.95
+            },
+            "panel_3": {
+              "mean_abs_diff": 5.892,
+              "changed_pixels_pct": 28.36
+            }
+          },
+          {
+            "panel_0": {
+              "mean_abs_diff": 7.193,
+              "changed_pixels_pct": 25.27
+            },
+            "panel_1": {
+              "mean_abs_diff": 8.63,
+              "changed_pixels_pct": 37.43
+            },
+            "panel_2": {
+              "mean_abs_diff": 7.598,
+              "changed_pixels_pct": 31.92
+            },
+            "panel_3": {
+              "mean_abs_diff": 5.774,
+              "changed_pixels_pct": 29.26
+            }
+          }
+        ]
+      },
+      "cover_seek": {
+        "frames_found": 4,
+        "passed": true,
+        "min_step_quadrant_diff": 5.721,
+        "min_step_changed_pct": 24.22,
+        "steps": [
+          {
+            "panel_0": {
+              "mean_abs_diff": 7.569,
+              "changed_pixels_pct": 24.54
+            },
+            "panel_1": {
+              "mean_abs_diff": 9.28,
+              "changed_pixels_pct": 39.34
+            },
+            "panel_2": {
+              "mean_abs_diff": 7.594,
+              "changed_pixels_pct": 33.69
+            },
+            "panel_3": {
+              "mean_abs_diff": 5.794,
+              "changed_pixels_pct": 28.3
+            }
+          },
+          {
+            "panel_0": {
+              "mean_abs_diff": 7.423,
+              "changed_pixels_pct": 25.25
+            },
+            "panel_1": {
+              "mean_abs_diff": 8.919,
+              "changed_pixels_pct": 37.66
+            },
+            "panel_2": {
+              "mean_abs_diff": 7.504,
+              "changed_pixels_pct": 34.11
+            },
+            "panel_3": {
+              "mean_abs_diff": 5.779,
+              "changed_pixels_pct": 28.41
+            }
+          },
+          {
+            "panel_0": {
+              "mean_abs_diff": 6.962,
+              "changed_pixels_pct": 24.22
+            },
+            "panel_1": {
+              "mean_abs_diff": 8.869,
+              "changed_pixels_pct": 36.87
+            },
+            "panel_2": {
+              "mean_abs_diff": 7.475,
+              "changed_pixels_pct": 32.45
+            },
+            "panel_3": {
+              "mean_abs_diff": 5.721,
+              "changed_pixels_pct": 28.03
+            }
+          }
+        ]
+      },
+      "finale_play": {
+        "frames_found": 4,
+        "passed": true,
+        "min_step_quadrant_diff": 8.514,
+        "min_step_changed_pct": 37.92,
+        "steps": [
+          {
+            "panel_0": {
+              "mean_abs_diff": 8.562,
+              "changed_pixels_pct": 39.64
+            },
+            "panel_1": {
+              "mean_abs_diff": 12.281,
+              "changed_pixels_pct": 46.16
+            },
+            "panel_2": {
+              "mean_abs_diff": 11.685,
+              "changed_pixels_pct": 45.57
+            },
+            "panel_3": {
+              "mean_abs_diff": 9.84,
+              "changed_pixels_pct": 38.15
+            }
+          },
+          {
+            "panel_0": {
+              "mean_abs_diff": 8.514,
+              "changed_pixels_pct": 40.65
+            },
+            "panel_1": {
+              "mean_abs_diff": 12.882,
+              "changed_pixels_pct": 46.92
+            },
+            "panel_2": {
+              "mean_abs_diff": 11.562,
+              "changed_pixels_pct": 44.84
+            },
+            "panel_3": {
+              "mean_abs_diff": 10.21,
+              "changed_pixels_pct": 38.14
+            }
+          },
+          {
+            "panel_0": {
+              "mean_abs_diff": 8.786,
+              "changed_pixels_pct": 39.73
+            },
+            "panel_1": {
+              "mean_abs_diff": 13.854,
+              "changed_pixels_pct": 46.65
+            },
+            "panel_2": {
+              "mean_abs_diff": 11.295,
+              "changed_pixels_pct": 42.6
+            },
+            "panel_3": {
+              "mean_abs_diff": 10.013,
+              "changed_pixels_pct": 37.92
+            }
+          }
+        ]
+      },
+      "finale_seek": {
+        "frames_found": 4,
+        "passed": true,
+        "min_step_quadrant_diff": 7.998,
+        "min_step_changed_pct": 34.91,
+        "steps": [
+          {
+            "panel_0": {
+              "mean_abs_diff": 8.179,
+              "changed_pixels_pct": 35.25
+            },
+            "panel_1": {
+              "mean_abs_diff": 15.563,
+              "changed_pixels_pct": 50.67
+            },
+            "panel_2": {
+              "mean_abs_diff": 11.019,
+              "changed_pixels_pct": 42.72
+            },
+            "panel_3": {
+              "mean_abs_diff": 10.484,
+              "changed_pixels_pct": 43.82
+            }
+          },
+          {
+            "panel_0": {
+              "mean_abs_diff": 7.998,
+              "changed_pixels_pct": 35.41
+            },
+            "panel_1": {
+              "mean_abs_diff": 16.917,
+              "changed_pixels_pct": 53.47
+            },
+            "panel_2": {
+              "mean_abs_diff": 11.15,
+              "changed_pixels_pct": 43.66
+            },
+            "panel_3": {
+              "mean_abs_diff": 10.34,
+              "changed_pixels_pct": 42.59
+            }
+          },
+          {
+            "panel_0": {
+              "mean_abs_diff": 8.119,
+              "changed_pixels_pct": 34.91
+            },
+            "panel_1": {
+              "mean_abs_diff": 19.035,
+              "changed_pixels_pct": 56.12
+            },
+            "panel_2": {
+              "mean_abs_diff": 11.427,
+              "changed_pixels_pct": 43.98
+            },
+            "panel_3": {
+              "mean_abs_diff": 10.307,
+              "changed_pixels_pct": 43.36
+            }
+          }
+        ]
+      }
+    },
+    "gutter_break_popouts": {
+      "finale": {
+        "source": "webgl_canvas_and_screen",
+        "paper_rgb": [
+          209.0,
+          200.0,
+          184.0
+        ],
+        "screen_paper_rgb": [
+          209.0,
+          200.0,
+          184.0
+        ],
+        "parity_ok": true,
+        "max_parity_median_abs_diff": 0.0,
+        "parity_medians": {
+          "t0": {
+            "q1_tl_wake": 0.0,
+            "q2_tr_transit": 0.0,
+            "q3_bl_lab": 0.0,
+            "q4_br_soccer": 0.0
+          },
+          "t1": {
+            "q1_tl_wake": 0.0,
+            "q2_tr_transit": 0.0,
+            "q3_bl_lab": 0.0,
+            "q4_br_soccer": 0.0
+          }
+        },
+        "gutter_parity_ok": true,
+        "gutter_parity_median_abs_diff": 0.0,
+        "active_panels": 4,
+        "screen_active_panels": 4,
+        "passed": true,
+        "panels": {
+          "panel_0": {
+            "pixels": 8140,
+            "non_paper_chromatic_pct": 34.96,
+            "gutter_motion_diff": 14.027,
+            "active": true
+          },
+          "panel_1": {
+            "pixels": 7924,
+            "non_paper_chromatic_pct": 30.38,
+            "gutter_motion_diff": 7.042,
+            "active": true
+          },
+          "panel_2": {
+            "pixels": 19566,
+            "non_paper_chromatic_pct": 31.87,
+            "gutter_motion_diff": 11.691,
+            "active": true
+          },
+          "panel_3": {
+            "pixels": 21626,
+            "non_paper_chromatic_pct": 29.93,
+            "gutter_motion_diff": 7.535,
+            "active": true
+          }
+        },
+        "screen_panels": {
+          "panel_0": {
+            "pixels": 8140,
+            "non_paper_chromatic_pct": 34.96,
+            "gutter_motion_diff": 14.026,
+            "active": true
+          },
+          "panel_1": {
+            "pixels": 7924,
+            "non_paper_chromatic_pct": 30.38,
+            "gutter_motion_diff": 7.042,
+            "active": true
+          },
+          "panel_2": {
+            "pixels": 19566,
+            "non_paper_chromatic_pct": 31.84,
+            "gutter_motion_diff": 11.637,
+            "active": true
+          },
+          "panel_3": {
+            "pixels": 21626,
+            "non_paper_chromatic_pct": 30.04,
+            "gutter_motion_diff": 7.504,
+            "active": true
+          }
+        }
+      },
+      "cover": {
+        "source": "webgl_canvas_and_screen",
+        "paper_rgb": [
+          208.0,
+          200.0,
+          184.0
+        ],
+        "screen_paper_rgb": [
+          208.0,
+          200.0,
+          184.0
+        ],
+        "parity_ok": true,
+        "max_parity_median_abs_diff": 0.0,
+        "parity_medians": {
+          "t0": {
+            "q1_tl_wake": 0.0,
+            "q2_tr_transit": 0.0,
+            "q3_bl_lab": 0.0,
+            "q4_br_soccer": 0.0
+          },
+          "t1": {
+            "q1_tl_wake": 0.0,
+            "q2_tr_transit": 0.0,
+            "q3_bl_lab": 0.0,
+            "q4_br_soccer": 0.0
+          }
+        },
+        "gutter_parity_ok": true,
+        "gutter_parity_median_abs_diff": 0.0,
+        "active_panels": 4,
+        "screen_active_panels": 4,
+        "passed": true,
+        "panels": {
+          "panel_0": {
+            "pixels": 21024,
+            "non_paper_chromatic_pct": 18.04,
+            "gutter_motion_diff": 7.214,
+            "active": true
+          },
+          "panel_1": {
+            "pixels": 18848,
+            "non_paper_chromatic_pct": 15.61,
+            "gutter_motion_diff": 3.595,
+            "active": true
+          },
+          "panel_2": {
+            "pixels": 18174,
+            "non_paper_chromatic_pct": 22.15,
+            "gutter_motion_diff": 11.107,
+            "active": true
+          },
+          "panel_3": {
+            "pixels": 19498,
+            "non_paper_chromatic_pct": 18.29,
+            "gutter_motion_diff": 6.566,
+            "active": true
+          }
+        },
+        "screen_panels": {
+          "panel_0": {
+            "pixels": 21024,
+            "non_paper_chromatic_pct": 18.04,
+            "gutter_motion_diff": 7.214,
+            "active": true
+          },
+          "panel_1": {
+            "pixels": 18848,
+            "non_paper_chromatic_pct": 15.61,
+            "gutter_motion_diff": 3.595,
+            "active": true
+          },
+          "panel_2": {
+            "pixels": 18174,
+            "non_paper_chromatic_pct": 22.15,
+            "gutter_motion_diff": 11.106,
+            "active": true
+          },
+          "panel_3": {
+            "pixels": 19498,
+            "non_paper_chromatic_pct": 18.29,
+            "gutter_motion_diff": 6.562,
+            "active": true
+          }
+        }
+      }
+    },
+    "cover_clock": {
+      "clockText": "06:40",
+      "overlaps": []
+    },
+    "callout_legibility": {
+      "count": 8,
+      "min_font_px": 12.0,
+      "scaled_440_px": 4.12,
+      "clips": 0,
+      "pair_overlaps": 0,
+      "hud_collisions": 0
+    },
+    "protagonist": {
+      "chapters": {
+        "ch1": {
+          "passed": true,
+          "ndc_ok": true,
+          "proj_ok": true,
+          "proj_err_px": 0.02,
+          "box_height_ratio": 0.576,
+          "box_width_ratio": 0.219,
+          "crop_rgb_std": 61.96,
+          "crop_mean_abs_diff": 41.243,
+          "ikResidualError": 0.0,
+          "cloth_disp": 0.0764,
+          "visorExpression": "awe_spark"
+        },
+        "ch2": {
+          "passed": true,
+          "ndc_ok": true,
+          "proj_ok": true,
+          "proj_err_px": 0.03,
+          "box_height_ratio": 0.46,
+          "box_width_ratio": 0.166,
+          "crop_rgb_std": 62.75,
+          "crop_mean_abs_diff": 62.231,
+          "ikResidualError": 0.0,
+          "cloth_disp": 0.0908,
+          "visorExpression": "focused_glide"
+        },
+        "ch3": {
+          "passed": true,
+          "ndc_ok": true,
+          "proj_ok": true,
+          "proj_err_px": 0.03,
+          "box_height_ratio": 0.315,
+          "box_width_ratio": 0.105,
+          "crop_rgb_std": 60.82,
+          "crop_mean_abs_diff": 51.336,
+          "ikResidualError": 0.0,
+          "cloth_disp": 0.0466,
+          "visorExpression": "awe_spark"
+        },
+        "ch4": {
+          "passed": true,
+          "ndc_ok": true,
+          "proj_ok": true,
+          "proj_err_px": 0.02,
+          "box_height_ratio": 0.362,
+          "box_width_ratio": 0.173,
+          "crop_rgb_std": 61.58,
+          "crop_mean_abs_diff": 56.631,
+          "ikResidualError": 0.0,
+          "cloth_disp": 0.1145,
+          "visorExpression": "intense_strike"
+        }
+      },
+      "visorExpressions": [
+        "awe_spark",
+        "focused_glide",
+        "intense_strike"
+      ]
+    },
+    "inspector_and_multicam": {
+      "inspector": {
+        "hasToggleBtn": true,
+        "openedVia": "dom_click",
+        "drawerFound": true,
+        "drawerVisible": true,
+        "drawerRect": {
+          "left": 982,
+          "top": 64,
+          "right": 1260,
+          "bottom": 426,
+          "width": 278,
+          "height": 362
+        },
+        "overflow": false,
+        "screenshot": "track2_narrative_video\\runs\\v10_omni_cinema_sovereign\\eval_r2\\inspector_open.png"
+      },
+      "camera_cuts": {
+        "ch1": {
+          "cuts_captured": 3,
+          "min_pair_diff": 36.63,
+          "min_pair_changed_pct": 76.12,
+          "passed": true
+        },
+        "ch3": {
+          "cuts_captured": 3,
+          "min_pair_diff": 40.2,
+          "min_pair_changed_pct": 75.12,
+          "passed": true
+        }
+      },
+      "lens_24_vs_85": {
+        "mean_abs_diff": 39.823,
+        "changed_pixels_pct": 78.09
+      },
+      "debug_clay": {
+        "mean_abs_diff": 38.774,
+        "changed_pixels_pct": 76.11
+      },
+      "debug_wire": {
+        "mean_abs_diff": 34.186,
+        "changed_pixels_pct": 80.67
+      },
+      "det_after_inspector": {
+        "mean_abs_diff": 0.0,
+        "changed_pixels_pct": 0.0
+      }
+    },
+    "audio": {
+      "hasManifest": true,
+      "cue_count": 59,
+      "chapters": [
+        "ch1",
+        "ch2",
+        "ch3",
+        "ch4",
+        "cover",
+        "finale"
+      ],
+      "toggleErrors": 0,
+      "sibling_manifest_ok": true
+    },
+    "html_compliance": {
+      "exists": true,
+      "forbidden_tokens": [],
+      "external_urls": [],
+      "passed": true
+    },
+    "suite_summary": {
+      "stories": [
+        {
+          "target": "track2_narrative_video\\runs\\v10_omni_cinema_sovereign\\index.html",
+          "storyId": "daylight_2050_sovereign",
+          "r1_pass": true,
+          "r2_pass": true
+        },
+        {
+          "target": "track2_narrative_video\\runs\\v8_story_orbital_2088\\index.html",
+          "storyId": "orbital_harvest_2088",
+          "r1_pass": true,
+          "r2_pass": true
+        },
+        {
+          "target": "track2_narrative_video\\runs\\v8_story_abyssal_2110\\index.html",
+          "storyId": "abyssal_archive_2110",
+          "r1_pass": true,
+          "r2_pass": true
+        }
+      ],
+      "pair_diffs": [
+        {
+          "a": "v10_omni_cinema_sovereign/index.html",
+          "b": "v8_story_orbital_2088/index.html",
+          "mean_abs_diff": 54.89,
+          "gray_corr": 0.3851,
+          "edge_diff": 12.77
+        },
+        {
+          "a": "v10_omni_cinema_sovereign/index.html",
+          "b": "v8_story_abyssal_2110/index.html",
+          "mean_abs_diff": 64.56,
+          "gray_corr": 0.3335,
+          "edge_diff": 12.99
+        },
+        {
+          "a": "v8_story_orbital_2088/index.html",
+          "b": "v8_story_abyssal_2110/index.html",
+          "mean_abs_diff": 60.63,
+          "gray_corr": 0.4568,
+          "edge_diff": 8.02
+        }
+      ],
+      "min_inter_story_mean_abs_diff": 54.89,
+      "max_inter_story_gray_corr": 0.4568,
+      "min_inter_story_edge_diff": 8.02,
+      "unique_story_ids": [
+        "abyssal_archive_2110",
+        "daylight_2050_sovereign",
+        "orbital_harvest_2088"
+      ],
+      "diversity_ok": true
+    }
+  },
+  "artifacts": {
+    "cdp_eval_r2": "track2_narrative_video\\runs\\v10_omni_cinema_sovereign\\eval_r2\\cdp_eval_r2.json",
+    "contact_filmstrip": "track2_narrative_video\\runs\\v10_omni_cinema_sovereign\\eval_r2\\contact_filmstrip.jpg",
+    "contact_filmstrip_anon": "track2_narrative_video\\runs\\v10_omni_cinema_sovereign\\eval_r2\\contact_filmstrip_anon.jpg",
+    "contact_6key": "track2_narrative_video\\runs\\v10_omni_cinema_sovereign\\eval_r2\\contact_6key.jpg",
+    "contact_6key_anon": "track2_narrative_video\\runs\\v10_omni_cinema_sovereign\\eval_r2\\contact_6key_anon.jpg"
+  }
+}

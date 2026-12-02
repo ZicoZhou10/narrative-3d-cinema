@@ -1,0 +1,83 @@
+# narrative-3d-cinema
+
+**English** | [简体中文](README_zh.md)
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Watch_Interactive_3D_Comic-ea580c?style=for-the-badge)](https://zicozhou10.github.io/narrative-3d-cinema/)
+[![1080p60 MP4](https://img.shields.io/badge/Release_v1.0.0-Download_1080p60_MP4_(62MB)-0ea5e9?style=for-the-badge)](https://github.com/ZicoZhou10/narrative-3d-cinema/releases/download/v1.0.0/final_cut.mp4)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
+
+Code-driven **4-FBO 3D Interactive Spatial Comic & Cinema Compiler** powering ***DAYLIGHT 2050*** (`v10_omni_cinema_sovereign`) — **100% procedural code, zero Diffusion assets, zero runtime CDN dependencies**, runnable directly in the browser or exported as deterministic `1080p60` video.
+
+Key capabilities:
+- **True 4-FBO Unified Compositor**: Both cover and 4-panel finale render 4 live independent `WebGLRenderTarget` portals through a unified `EffectComposer` (`0` `setScissor` bypasses, simultaneous living motion, and all-panel 3D gutter-breaking pop-outs with `0/1064` viewport clipping violations).
+- **Continuous Embodied Protagonist (`#10`)**: Shared procedural rig across all 4 chapters (`06:40 Dawn` → `08:15 Sky-Rail Maglev` → `13:30 Swarm Lab` → `20:30 Dusk Stadium`) with 2-Bone IK, 3 LED visor expressions, and Verlet cloth/ribbon dynamics.
+- **Cinematic Post-FX & Deterministic 1080p60 Export**: Custom GLSL volumetric rays, depth of field, animated on-twos toggle, Director's Inspector, deterministic `seek(t)`, and `59/59` stereo audio-visual parity (`≤7.0 ms` drift).
+
+![DAYLIGHT 2050 Four-Panel Live FBO Spread with 3D Gutter Breakouts](track2_narrative_video/runs/v10_omni_cinema_sovereign/eval_r2/finale_t2.png)
+
+![DAYLIGHT 2050 Coastal Sky-Rail Maglev Scene](track2_narrative_video/runs/v10_omni_cinema_sovereign/eval_r2/frame_05.png)
+
+---
+
+## Quick Start
+
+- **Play Interactive 3D Cinema in Browser**: [https://zicozhou10.github.io/narrative-3d-cinema/](https://zicozhou10.github.io/narrative-3d-cinema/)
+- **Download 1080p60 Synced Film (`final_cut.mp4`, `62.40 MB`)**: [GitHub Releases `v1.0.0`](https://github.com/ZicoZhou10/narrative-3d-cinema/releases/download/v1.0.0/final_cut.mp4)
+- **Run Offline (`file:///` double-click)**: [`track2_narrative_video/runs/v10_omni_cinema_sovereign/index_standalone.html`](track2_narrative_video/runs/v10_omni_cinema_sovereign/index_standalone.html)
+
+---
+
+## Verified Benchmarks
+
+| Metric | Verified Result |
+| :--- | :--- |
+| **4-Tier Anti-Reward-Hacking Auto-Eval** | **`31 / 31 (100%)`** · `117.7–160.4 FPS` · deterministic `seek(t)` pixel diff `0.000` |
+| **4-FBO Spatial Comic Pipeline** | 4 independent `WebGLRenderTarget` portals into unified `EffectComposer` (`0/1064` breakout clipping across 5 viewports) |
+| **1080p60 Video & Audio Sync** | `1920×1080 @ 60.0 fps` H.264 + AAC (`65,429,354 B`, attached to Release `v1.0.0`) · `59 / 59` audio cues synced within `≤7.0 ms` |
+| **3-Way AB/BA Blind Arena** | **`36.00 / 40` (`8W-0L-0T`, `100%` win rate, BT-Elo `1883.36`)** vs R1 handcrafted `v7` (`31.00`) & single-shot `v0` (`9.50`) |
+| **Synthetic Training Dataset** | [`track2_video_dataset.jsonl`](track2_narrative_video/data/track2_video_dataset.jsonl) (**`29` records · `6.14 MB`**, SFT / Agentic RSI / DPO / RLVR) |
+
+---
+
+## Repository Layout
+
+```text
+narrative-3d-cinema/
+├── index.html                                         # GitHub Pages live demo redirect
+├── vendor/three/                                      # Vendored Three.js r170 (13 files, 100% offline)
+└── track2_narrative_video/
+    ├── pipeline/                                      # Storyboard-IR v2 compiler, 4-FBO runtime & AV pipeline
+    │   ├── cinema_compiler_v2.py                      # Story IR -> HTTP & standalone HTML compiler
+    │   ├── audio_timeline_v2.py                       # 59-event deterministic stereo soundtrack synthesizer
+    │   ├── render_video_v2.py                         # Headless 1080p60 frame capture + FFmpeg muxer
+    │   ├── narrative_cinema_ir_v2.schema.json         # Storyboard-IR v2 schema
+    │   ├── runtime_v2/                                # 4-FBO portals, IK/cloth rig, post-FX & Director Inspector
+    │   └── stories/daylight_2050_sovereign/           # DAYLIGHT 2050 story IR & procedural chapter builders
+    ├── eval/                                          # External 4-Tier anti-cheat evaluation suite
+    ├── data/                                          # 29-record synthetic training JSONL + manifest
+    └── runs/v10_omni_cinema_sovereign/                # Compiled interactive builds, IR, parity report & key stills
+```
+
+---
+
+## Reproduction Commands
+
+```bash
+# 1. Recompile interactive builds from Storyboard-IR v2
+python track2_narrative_video/pipeline/cinema_compiler_v2.py \
+  --story track2_narrative_video/pipeline/stories/daylight_2050_sovereign \
+  --out-dir _tmp_eval/daylight_2050_rebuild
+
+# 2. Run external 4-Tier automated verification
+python track2_narrative_video/eval/run_eval_r2.py \
+  --target track2_narrative_video/runs/v10_omni_cinema_sovereign/index.html \
+  --out-dir _tmp_eval/eval_r2 --serve-root .
+
+# 3. Re-render 1080p60 H.264+AAC MP4 film locally
+python track2_narrative_video/pipeline/render_video_v2.py \
+  --run-dir track2_narrative_video/runs/v10_omni_cinema_sovereign --serve-root .
+```
+
+## License
+
+[MIT License](LICENSE).

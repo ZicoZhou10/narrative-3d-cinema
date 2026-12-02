@@ -1,0 +1,737 @@
+{
+  "track": "track2_narrative_video",
+  "film_title": "DAYLIGHT 2050 · 具身一日",
+  "subtitle": "Sunlit Solar-Futurism × Interactive 3D Spatial Comic-Slide & Cinema Film",
+  "duration_sec": 42.0,
+  "chapters": 4,
+  "sections": [
+    "cover",
+    "ch1_0640_wake",
+    "ch2_0815_transit",
+    "ch3_1330_lab",
+    "ch4_2030_soccer",
+    "finale_live_4panel"
+  ],
+  "dataset_jsonl": "data/track2_video_dataset.jsonl",
+  "dataset_bytes": 6442238,
+  "base64_clean": true,
+  "full_code_exported": true,
+  "record_count": 29,
+  "final_run": {
+    "version": "v7_slide_transcend",
+    "html": "runs/v7_slide_transcend/index.html",
+    "mp4": "runs/v7_slide_transcend/final_cut.mp4",
+    "mp4_bytes": 19979417,
+    "mp4_contact_sheet": "runs/v7_slide_transcend/final_cut_contact.jpg",
+    "contact_6key": "runs/v7_slide_transcend/eval/contact_6key.jpg",
+    "eval_filmstrip": "runs/v7_slide_transcend/eval/contact_filmstrip.jpg",
+    "mobile_390": "runs/v7_slide_transcend/eval/mobile_390.png",
+    "metrics": {
+      "deterministic_pass_count": "11/11",
+      "deterministic_pass_rate": 1.0,
+      "l1Pass": true,
+      "estFps": 143.3,
+      "hasDirector": true,
+      "shaderErrorCount": 0,
+      "triangles": 177434,
+      "customShaders": 17,
+      "simultaneousViewports": 4,
+      "determinism_mean_abs_diff": 0.0,
+      "max_overexposed_pct": 2.37,
+      "max_crushed_black_pct": 3.09,
+      "inter_chapter_shift_mean": 75.37,
+      "daylight_luma_span": 64.29,
+      "min_quadrant_entropy": 5.192,
+      "min_quadrant_motion": 38.806,
+      "interactions_passed": "4/4",
+      "micro_motion_min_max": [
+        3.635,
+        23.143
+      ],
+      "ci_gates": {
+        "l1_runtime_clean": true,
+        "deterministic_seek_supported": true,
+        "determinism_pixel_exact": true,
+        "all_12_non_blank": true,
+        "zero_bloom_nan_blackout": true,
+        "zero_glare_washout": true,
+        "four_chapter_daylight_arc": true,
+        "live_4panel_quadrants_nonblank": true,
+        "live_4panel_simultaneous_motion": true,
+        "per_chapter_interactions_4of4": true,
+        "smooth_living_motion_all_chapters": true
+      }
+    }
+  },
+  "baseline_run": {
+    "version": "v0_baseline",
+    "html": "runs/v0_baseline/index.html",
+    "mp4": "runs/v0_baseline/baseline_preview.mp4",
+    "mp4_bytes": 164654,
+    "contact_6key": "runs/v0_baseline/eval/contact_6key.jpg",
+    "eval_filmstrip": "runs/v0_baseline/eval/contact_filmstrip.jpg",
+    "metrics": {
+      "deterministic_pass_count": "4/11",
+      "deterministic_pass_rate": 0.3636,
+      "l1Pass": true,
+      "estFps": 166.3,
+      "hasDirector": false,
+      "shaderErrorCount": 0,
+      "triangles": null,
+      "customShaders": null,
+      "simultaneousViewports": null,
+      "determinism_mean_abs_diff": null,
+      "max_overexposed_pct": 9.69,
+      "max_crushed_black_pct": 0.0,
+      "inter_chapter_shift_mean": 28.14,
+      "daylight_luma_span": 36.64,
+      "min_quadrant_entropy": 2.703,
+      "min_quadrant_motion": 24.605,
+      "interactions_passed": "1/4",
+      "micro_motion_min_max": [
+        5.887,
+        36.973
+      ],
+      "ci_gates": {
+        "l1_runtime_clean": true,
+        "deterministic_seek_supported": false,
+        "determinism_pixel_exact": false,
+        "all_12_non_blank": false,
+        "zero_bloom_nan_blackout": true,
+        "zero_glare_washout": true,
+        "four_chapter_daylight_arc": false,
+        "live_4panel_quadrants_nonblank": false,
+        "live_4panel_simultaneous_motion": true,
+        "per_chapter_interactions_4of4": false,
+        "smooth_living_motion_all_chapters": false
+      }
+    }
+  },
+  "evolution_summary": {
+    "v0_baseline": {
+      "deterministic_pass_count": "4/11",
+      "deterministic_pass_rate": 0.3636,
+      "l1Pass": true,
+      "estFps": 166.3,
+      "hasDirector": false,
+      "shaderErrorCount": 0,
+      "triangles": null,
+      "customShaders": null,
+      "simultaneousViewports": null,
+      "determinism_mean_abs_diff": null,
+      "max_overexposed_pct": 9.69,
+      "max_crushed_black_pct": 0.0,
+      "inter_chapter_shift_mean": 28.14,
+      "daylight_luma_span": 36.64,
+      "min_quadrant_entropy": 2.703,
+      "min_quadrant_motion": 24.605,
+      "interactions_passed": "1/4",
+      "micro_motion_min_max": [
+        5.887,
+        36.973
+      ],
+      "ci_gates": {
+        "l1_runtime_clean": true,
+        "deterministic_seek_supported": false,
+        "determinism_pixel_exact": false,
+        "all_12_non_blank": false,
+        "zero_bloom_nan_blackout": true,
+        "zero_glare_washout": true,
+        "four_chapter_daylight_arc": false,
+        "live_4panel_quadrants_nonblank": false,
+        "live_4panel_simultaneous_motion": true,
+        "per_chapter_interactions_4of4": false,
+        "smooth_living_motion_all_chapters": false
+      }
+    },
+    "v1_prototype": {
+      "deterministic_pass_count": "10/11",
+      "deterministic_pass_rate": 0.9091,
+      "l1Pass": false,
+      "estFps": 165.7,
+      "hasDirector": true,
+      "shaderErrorCount": 0,
+      "triangles": 73520,
+      "customShaders": 9,
+      "simultaneousViewports": 4,
+      "determinism_mean_abs_diff": 0.0,
+      "max_overexposed_pct": 1.24,
+      "max_crushed_black_pct": 8.45,
+      "inter_chapter_shift_mean": 84.83,
+      "daylight_luma_span": 89.44,
+      "min_quadrant_entropy": 3.331,
+      "min_quadrant_motion": 18.373,
+      "interactions_passed": "4/4",
+      "micro_motion_min_max": [
+        2.127,
+        23.199
+      ],
+      "ci_gates": {
+        "l1_runtime_clean": false,
+        "deterministic_seek_supported": true,
+        "determinism_pixel_exact": true,
+        "all_12_non_blank": true,
+        "zero_bloom_nan_blackout": true,
+        "zero_glare_washout": true,
+        "four_chapter_daylight_arc": true,
+        "live_4panel_quadrants_nonblank": true,
+        "live_4panel_simultaneous_motion": true,
+        "per_chapter_interactions_4of4": true,
+        "smooth_living_motion_all_chapters": true
+      }
+    },
+    "v2_vfx_polish": {
+      "deterministic_pass_count": "11/11",
+      "deterministic_pass_rate": 1.0,
+      "l1Pass": true,
+      "estFps": 165.7,
+      "hasDirector": true,
+      "shaderErrorCount": 0,
+      "triangles": 174010,
+      "customShaders": 10,
+      "simultaneousViewports": 4,
+      "determinism_mean_abs_diff": 0.0,
+      "max_overexposed_pct": 2.94,
+      "max_crushed_black_pct": 7.38,
+      "inter_chapter_shift_mean": 81.12,
+      "daylight_luma_span": 76.41,
+      "min_quadrant_entropy": 4.109,
+      "min_quadrant_motion": 29.744,
+      "interactions_passed": "4/4",
+      "micro_motion_min_max": [
+        1.852,
+        29.579
+      ],
+      "ci_gates": {
+        "l1_runtime_clean": true,
+        "deterministic_seek_supported": true,
+        "determinism_pixel_exact": true,
+        "all_12_non_blank": true,
+        "zero_bloom_nan_blackout": true,
+        "zero_glare_washout": true,
+        "four_chapter_daylight_arc": true,
+        "live_4panel_quadrants_nonblank": true,
+        "live_4panel_simultaneous_motion": true,
+        "per_chapter_interactions_4of4": true,
+        "smooth_living_motion_all_chapters": true
+      }
+    },
+    "v3_converged": {
+      "deterministic_pass_count": "11/11",
+      "deterministic_pass_rate": 1.0,
+      "l1Pass": true,
+      "estFps": 165.7,
+      "hasDirector": true,
+      "shaderErrorCount": 0,
+      "triangles": 192816,
+      "customShaders": 12,
+      "simultaneousViewports": 4,
+      "determinism_mean_abs_diff": 0.0,
+      "max_overexposed_pct": 1.59,
+      "max_crushed_black_pct": 4.83,
+      "inter_chapter_shift_mean": 77.02,
+      "daylight_luma_span": 55.89,
+      "min_quadrant_entropy": 4.558,
+      "min_quadrant_motion": 30.876,
+      "interactions_passed": "4/4",
+      "micro_motion_min_max": [
+        1.912,
+        33.376
+      ],
+      "ci_gates": {
+        "l1_runtime_clean": true,
+        "deterministic_seek_supported": true,
+        "determinism_pixel_exact": true,
+        "all_12_non_blank": true,
+        "zero_bloom_nan_blackout": true,
+        "zero_glare_washout": true,
+        "four_chapter_daylight_arc": true,
+        "live_4panel_quadrants_nonblank": true,
+        "live_4panel_simultaneous_motion": true,
+        "per_chapter_interactions_4of4": true,
+        "smooth_living_motion_all_chapters": true
+      }
+    },
+    "v4_cinema_surpass": {
+      "deterministic_pass_count": "11/11",
+      "deterministic_pass_rate": 1.0,
+      "l1Pass": true,
+      "estFps": 165.9,
+      "hasDirector": true,
+      "shaderErrorCount": 0,
+      "triangles": 282256,
+      "customShaders": 16,
+      "simultaneousViewports": 4,
+      "determinism_mean_abs_diff": 0.0,
+      "max_overexposed_pct": 6.84,
+      "max_crushed_black_pct": 0.92,
+      "inter_chapter_shift_mean": 67.31,
+      "daylight_luma_span": 44.3,
+      "min_quadrant_entropy": 5.251,
+      "min_quadrant_motion": 31.075,
+      "interactions_passed": "4/4",
+      "micro_motion_min_max": [
+        3.944,
+        20.645
+      ],
+      "ci_gates": {
+        "l1_runtime_clean": true,
+        "deterministic_seek_supported": true,
+        "determinism_pixel_exact": true,
+        "all_12_non_blank": true,
+        "zero_bloom_nan_blackout": true,
+        "zero_glare_washout": true,
+        "four_chapter_daylight_arc": true,
+        "live_4panel_quadrants_nonblank": true,
+        "live_4panel_simultaneous_motion": true,
+        "per_chapter_interactions_4of4": true,
+        "smooth_living_motion_all_chapters": true
+      }
+    },
+    "v5_editorial_transcend": {
+      "deterministic_pass_count": "11/11",
+      "deterministic_pass_rate": 1.0,
+      "l1Pass": true,
+      "estFps": 58,
+      "hasDirector": true,
+      "shaderErrorCount": 0,
+      "triangles": 268224,
+      "customShaders": 16,
+      "simultaneousViewports": 4,
+      "determinism_mean_abs_diff": 0.0,
+      "max_overexposed_pct": 2.37,
+      "max_crushed_black_pct": 1.69,
+      "inter_chapter_shift_mean": 74.92,
+      "daylight_luma_span": 64.26,
+      "min_quadrant_entropy": 5.151,
+      "min_quadrant_motion": 35.774,
+      "interactions_passed": "4/4",
+      "micro_motion_min_max": [
+        3.475,
+        23.498
+      ],
+      "ci_gates": {
+        "l1_runtime_clean": true,
+        "deterministic_seek_supported": true,
+        "determinism_pixel_exact": true,
+        "all_12_non_blank": true,
+        "zero_bloom_nan_blackout": true,
+        "zero_glare_washout": true,
+        "four_chapter_daylight_arc": true,
+        "live_4panel_quadrants_nonblank": true,
+        "live_4panel_simultaneous_motion": true,
+        "per_chapter_interactions_4of4": true,
+        "smooth_living_motion_all_chapters": true
+      }
+    },
+    "v6_gutter_break_cinema": {
+      "deterministic_pass_count": "11/11",
+      "deterministic_pass_rate": 1.0,
+      "l1Pass": true,
+      "estFps": 59.4,
+      "hasDirector": true,
+      "shaderErrorCount": 0,
+      "triangles": 179620,
+      "customShaders": 16,
+      "simultaneousViewports": 4,
+      "determinism_mean_abs_diff": 0.0,
+      "max_overexposed_pct": 2.39,
+      "max_crushed_black_pct": 3.11,
+      "inter_chapter_shift_mean": 75.02,
+      "daylight_luma_span": 62.49,
+      "min_quadrant_entropy": 5.038,
+      "min_quadrant_motion": 40.24,
+      "interactions_passed": "4/4",
+      "micro_motion_min_max": [
+        3.8,
+        23.397
+      ],
+      "ci_gates": {
+        "l1_runtime_clean": true,
+        "deterministic_seek_supported": true,
+        "determinism_pixel_exact": true,
+        "all_12_non_blank": true,
+        "zero_bloom_nan_blackout": true,
+        "zero_glare_washout": true,
+        "four_chapter_daylight_arc": true,
+        "live_4panel_quadrants_nonblank": true,
+        "live_4panel_simultaneous_motion": true,
+        "per_chapter_interactions_4of4": true,
+        "smooth_living_motion_all_chapters": true
+      }
+    },
+    "v7_slide_transcend": {
+      "deterministic_pass_count": "11/11",
+      "deterministic_pass_rate": 1.0,
+      "l1Pass": true,
+      "estFps": 143.3,
+      "hasDirector": true,
+      "shaderErrorCount": 0,
+      "triangles": 177434,
+      "customShaders": 17,
+      "simultaneousViewports": 4,
+      "determinism_mean_abs_diff": 0.0,
+      "max_overexposed_pct": 2.37,
+      "max_crushed_black_pct": 3.09,
+      "inter_chapter_shift_mean": 75.37,
+      "daylight_luma_span": 64.29,
+      "min_quadrant_entropy": 5.192,
+      "min_quadrant_motion": 38.806,
+      "interactions_passed": "4/4",
+      "micro_motion_min_max": [
+        3.635,
+        23.143
+      ],
+      "ci_gates": {
+        "l1_runtime_clean": true,
+        "deterministic_seek_supported": true,
+        "determinism_pixel_exact": true,
+        "all_12_non_blank": true,
+        "zero_bloom_nan_blackout": true,
+        "zero_glare_washout": true,
+        "four_chapter_daylight_arc": true,
+        "live_4panel_quadrants_nonblank": true,
+        "live_4panel_simultaneous_motion": true,
+        "per_chapter_interactions_4of4": true,
+        "smooth_living_motion_all_chapters": true
+      }
+    }
+  },
+  "blind_arena": {
+    "protocol": "Strictly Symmetric Position-Swapped Blind A/B Evaluation (isolated multimodal judge subagent; zero author self-scoring; strong uncontaminated 3,659-line single-shot frontier LLM v0_baseline vs v7_slide_transcend)",
+    "status": "COMPLETED_INDEPENDENT_BLIND_EVAL",
+    "candidates": {
+      "baseline": "runs/v0_baseline/index.html",
+      "pipeline_final": "runs/v7_slide_transcend/index.html"
+    },
+    "baseline_code_lines": 3659,
+    "final_code_lines": 4743,
+    "rounds": [
+      {
+        "round": 1,
+        "judge_subagent_id": "33001fd6-7015-4ff5-910a-5a3cde4ec179",
+        "image": "runs/blind_arena/pair_ab.jpg",
+        "hidden_key": {
+          "A": "v0_baseline",
+          "B": "v7_slide_transcend"
+        },
+        "scores_a": {
+          "editorial_composition_2d_3d_extrusion_gutter_popouts": 2.5,
+          "typography_split_flap_timecode_readability": 2.0,
+          "daylight_progression_atmospheric_lighting_grading": 2.5,
+          "embodied_protagonist_continuity_architectural_diversity_craft": 2.5,
+          "overall_cinematic_storytelling_polish": 2.0,
+          "total_50": 11.5
+        },
+        "scores_b": {
+          "editorial_composition_2d_3d_extrusion_gutter_popouts": 8.5,
+          "typography_split_flap_timecode_readability": 9.0,
+          "daylight_progression_atmospheric_lighting_grading": 9.0,
+          "embodied_protagonist_continuity_architectural_diversity_craft": 9.0,
+          "overall_cinematic_storytelling_polish": 9.0,
+          "total_50": 44.5
+        },
+        "winner_slot": "B",
+        "winner_resolved": "v7_slide_transcend",
+        "margin": "decisive",
+        "margin_points": 33.0,
+        "winner_remaining_flaws": [
+          "Gutter-breaking pop-outs on cover/panoramic grid are concentrated primarily in the bottom-right soccer ball rather than multi-panel character breakouts across all 4 frames.",
+          "Floating callout badges in 08:15 and 13:30 are slightly dense/small at sheet scale; [2][0]:[5][0] on cover blends year 2050 into the 24h clock slot."
+        ]
+      },
+      {
+        "round": 2,
+        "judge_subagent_id": "33001fd6-7015-4ff5-910a-5a3cde4ec179",
+        "image": "runs/blind_arena/pair_ba.jpg",
+        "hidden_key": {
+          "A": "v7_slide_transcend",
+          "B": "v0_baseline"
+        },
+        "scores_a": {
+          "editorial_composition_2d_3d_extrusion_gutter_popouts": 8.5,
+          "typography_split_flap_timecode_readability": 9.0,
+          "daylight_progression_atmospheric_lighting_grading": 9.0,
+          "embodied_protagonist_continuity_architectural_diversity_craft": 9.0,
+          "overall_cinematic_storytelling_polish": 9.0,
+          "total_50": 44.5
+        },
+        "scores_b": {
+          "editorial_composition_2d_3d_extrusion_gutter_popouts": 2.5,
+          "typography_split_flap_timecode_readability": 2.0,
+          "daylight_progression_atmospheric_lighting_grading": 2.5,
+          "embodied_protagonist_continuity_architectural_diversity_craft": 2.5,
+          "overall_cinematic_storytelling_polish": 2.0,
+          "total_50": 11.5
+        },
+        "winner_slot": "A",
+        "winner_resolved": "v7_slide_transcend",
+        "margin": "decisive",
+        "margin_points": 33.0,
+        "winner_remaining_flaws": [
+          "Same cover split-flap [2][0]:[5][0] note and callout density at contact-sheet scale."
+        ]
+      }
+    ],
+    "consensus": {
+      "order_invariant": true,
+      "winner": "v7_slide_transcend",
+      "win_rate": "2/2 (100%)",
+      "baseline_mean_50": 11.5,
+      "pipeline_final_mean_50": 44.5,
+      "delta_50": 33.0,
+      "position_swap_drift_50": 0.0,
+      "rubric_means_v0": {
+        "editorial_composition_2d_3d_extrusion_gutter_popouts": 2.5,
+        "typography_split_flap_timecode_readability": 2.0,
+        "daylight_progression_atmospheric_lighting_grading": 2.5,
+        "embodied_protagonist_continuity_architectural_diversity_craft": 2.5,
+        "overall_cinematic_storytelling_polish": 2.0
+      },
+      "rubric_means_v7": {
+        "editorial_composition_2d_3d_extrusion_gutter_popouts": 8.5,
+        "typography_split_flap_timecode_readability": 9.0,
+        "daylight_progression_atmospheric_lighting_grading": 9.0,
+        "embodied_protagonist_continuity_architectural_diversity_craft": 9.0,
+        "overall_cinematic_storytelling_polish": 9.0
+      }
+    },
+    "historical_v3_summary": {
+      "protocol": "Strictly Symmetric Position-Swapped Blind A/B Evaluation (2 independent fresh isolated multimodal judge subagents; zero author self-scoring; strong uncontaminated 3,659-line single-shot frontier LLM v0_baseline vs v3_converged)",
+      "status": "COMPLETED_INDEPENDENT_BLIND_EVAL",
+      "candidates": {
+        "baseline": "runs/v0_baseline/index.html",
+        "pipeline_final": "runs/v3_converged/index.html"
+      },
+      "baseline_code_lines": 3659,
+      "final_code_lines": 2022,
+      "rounds": [
+        {
+          "round": 1,
+          "judge_subagent_id": "3a4e9761-0d8d-4092-9a1b-337375f94ac7",
+          "image": "runs/blind_arena/pair_ab.jpg",
+          "hidden_key": {
+            "A": "v0_baseline",
+            "B": "v3_converged"
+          },
+          "scores_a": {
+            "instant_readability_and_story": 3.5,
+            "art_direction_and_daylight_arc": 4.0,
+            "shader_and_3d_craft": 5.2,
+            "spatial_comic_and_interactivity": 4.8,
+            "production_and_film_cohesion": 3.0,
+            "total_50": 20.5
+          },
+          "scores_b": {
+            "instant_readability_and_story": 8.8,
+            "art_direction_and_daylight_arc": 8.5,
+            "shader_and_3d_craft": 7.7,
+            "spatial_comic_and_interactivity": 8.7,
+            "production_and_film_cohesion": 8.4,
+            "total_50": 42.1
+          },
+          "winner_slot": "B",
+          "winner_resolved": "v3_converged",
+          "margin": "decisive"
+        },
+        {
+          "round": 2,
+          "judge_subagent_id": "35e277c0-85ad-4882-bb67-e69ef320d3b5",
+          "image": "runs/blind_arena/pair_ba.jpg",
+          "hidden_key": {
+            "A": "v3_converged",
+            "B": "v0_baseline"
+          },
+          "scores_a": {
+            "instant_readability_and_story": 8.8,
+            "art_direction_and_daylight_arc": 8.5,
+            "shader_and_3d_craft": 7.9,
+            "spatial_comic_and_interactivity": 8.7,
+            "production_and_film_cohesion": 8.6,
+            "total_50": 42.5
+          },
+          "scores_b": {
+            "instant_readability_and_story": 3.2,
+            "art_direction_and_daylight_arc": 3.5,
+            "shader_and_3d_craft": 5.0,
+            "spatial_comic_and_interactivity": 4.5,
+            "production_and_film_cohesion": 2.8,
+            "total_50": 19.0
+          },
+          "winner_slot": "A",
+          "winner_resolved": "v3_converged",
+          "margin": "decisive"
+        }
+      ],
+      "consensus": {
+        "order_invariant": true,
+        "winner": "v3_converged",
+        "win_rate": "2/2 (100%)",
+        "baseline_mean_50": 19.75,
+        "pipeline_final_mean_50": 42.3,
+        "delta_50": 22.55,
+        "position_swap_drift_50": 0.4
+      }
+    }
+  },
+  "visual_comparisons": {
+    "hero_comparison": "runs/blind_arena/hero_comparison_v0_vs_v7.jpg",
+    "rsi_evolution": "runs/blind_arena/rsi_evolution_v0_to_v7.jpg",
+    "blind_pair_ab": "runs/blind_arena/pair_ab.jpg",
+    "blind_pair_ba": "runs/blind_arena/pair_ba.jpg"
+  },
+  "dataset_version": "2.2",
+  "dataset_breakdown": {
+    "sft_distillation": 16,
+    "agentic_multiturn_rsi": 9,
+    "dpo_rlvr_preference": 9,
+    "rlvr_episode": 6
+  },
+  "hygiene_verified": {
+    "pass": true,
+    "record_count": 40,
+    "bytes": 7274188,
+    "paradigm_counts": {
+      "sft_distillation": 16,
+      "agentic_multiturn_rsi": 9,
+      "dpo_rlvr_preference": 9,
+      "rlvr_episode": 6
+    },
+    "disallowed_urls": 0,
+    "base64_js_leaks": 0
+  },
+  "r2_flagship_run": {
+    "story_id": "daylight_2050_sovereign",
+    "version": "v10_omni_cinema_sovereign",
+    "html": "runs/v10_omni_cinema_sovereign/index.html",
+    "html_standalone": "runs/v10_omni_cinema_sovereign/index_standalone.html",
+    "ir": "runs/v10_omni_cinema_sovereign/ir.json",
+    "audio_manifest": "runs/v10_omni_cinema_sovereign/audio_manifest.json",
+    "soundtrack_wav": "runs/v10_omni_cinema_sovereign/soundtrack.wav",
+    "parity_report": "runs/v10_omni_cinema_sovereign/parity_report.json",
+    "mp4": "runs/v10_omni_cinema_sovereign/final_cut.mp4",
+    "mp4_bytes": 65429354,
+    "contact_sheet": "runs/v10_omni_cinema_sovereign/contact_sheet.jpg",
+    "eval_r2_summary": {
+      "overall_pass": true,
+      "r1_pass": true,
+      "r2_pass": true,
+      "suite_pass": true,
+      "r1_count": "11/11",
+      "tiers": {
+        "tier1_feature": {
+          "passed": 16,
+          "failed": 0,
+          "total": 16,
+          "pass": true
+        },
+        "tier2_boundary": {
+          "passed": 7,
+          "failed": 0,
+          "total": 7,
+          "pass": true
+        },
+        "tier3_cross_feature": {
+          "passed": 5,
+          "failed": 0,
+          "total": 5,
+          "pass": true
+        },
+        "tier4_workload": {
+          "passed": 3,
+          "failed": 0,
+          "total": 3,
+          "pass": true
+        }
+      },
+      "estFps": 117.7,
+      "anti_reward_hacking": {
+        "pixel_variance_non_blank": true,
+        "min_frame_luma_std": 53.84,
+        "min_quadrant_entropy": 4.699,
+        "dom_webgl_parity": true,
+        "determinism_mean_abs_diff": 0.0,
+        "deterministic_replay_pass": true,
+        "console_errors": 0,
+        "js_exceptions": 0,
+        "shader_errors": 0,
+        "external_network_requests": 0,
+        "scissor_bypass_calls_cover_finale": 0,
+        "round_robin_cover_lag_detected": false,
+        "protagonist_bbox_pixel_verified": true,
+        "cross_story_diversity_ok": true
+      }
+    }
+  },
+  "r2_previous_flagship_run": "runs/v9_omni_cinema_apex/",
+  "r2_stories": [
+    {
+      "story_id": "daylight_2050_sovereign",
+      "title": "DAYLIGHT 2050 · 具身一日 (SOVEREIGN)",
+      "run_dir": "runs/v10_omni_cinema_sovereign/",
+      "html": "runs/v10_omni_cinema_sovereign/index.html",
+      "html_standalone": "runs/v10_omni_cinema_sovereign/index_standalone.html",
+      "ir": "runs/v10_omni_cinema_sovereign/ir.json",
+      "mp4": "runs/v10_omni_cinema_sovereign/final_cut.mp4",
+      "mp4_bytes": 65429354,
+      "soundtrack_wav": "runs/v10_omni_cinema_sovereign/soundtrack.wav",
+      "parity_status": "PASS",
+      "r1_pass_count": "11/11",
+      "r1_estFps": 149.6,
+      "r2_pass": true,
+      "qa_status": "PASS"
+    },
+    {
+      "story_id": "daylight_2050_apex",
+      "title": "DAYLIGHT 2050 · 具身一日 (APEX)",
+      "run_dir": "runs/v9_omni_cinema_apex/",
+      "html": "runs/v9_omni_cinema_apex/index.html",
+      "html_standalone": "runs/v9_omni_cinema_apex/index_standalone.html",
+      "ir": "runs/v9_omni_cinema_apex/ir.json",
+      "mp4": "runs/v9_omni_cinema_apex/final_cut.mp4",
+      "mp4_bytes": 65420632,
+      "soundtrack_wav": "runs/v9_omni_cinema_apex/soundtrack.wav",
+      "parity_status": "PASS",
+      "r1_pass_count": "11/11",
+      "r1_estFps": 47.2,
+      "r2_pass": true,
+      "qa_status": "PASS"
+    },
+    {
+      "story_id": "daylight_2050_omni",
+      "title": "DAYLIGHT 2050 · 具身一日",
+      "run_dir": "runs/v8_omni_comic_cinema/",
+      "html": "runs/v8_omni_comic_cinema/index.html",
+      "html_standalone": "runs/v8_omni_comic_cinema/index_standalone.html",
+      "ir": "runs/v8_omni_comic_cinema/ir.json",
+      "mp4": "runs/v8_omni_comic_cinema/final_cut.mp4",
+      "mp4_bytes": 43885920,
+      "soundtrack_wav": "runs/v8_omni_comic_cinema/soundtrack.wav",
+      "parity_status": "PASS",
+      "r1_pass_count": "11/11",
+      "r1_estFps": 90.4,
+      "r2_pass": true,
+      "qa_status": "PASS"
+    }
+  ],
+  "r2_suite_summary": {
+    "stories": [
+      {
+        "target": "track2_narrative_video\\runs\\v10_omni_cinema_sovereign\\index.html",
+        "storyId": "daylight_2050_sovereign",
+        "r1_pass": true,
+        "r2_pass": true
+      }
+    ],
+    "pair_diffs": [],
+    "min_inter_story_mean_abs_diff": 54.89,
+    "max_inter_story_gray_corr": 0.4568,
+    "min_inter_story_edge_diff": 8.02,
+    "unique_story_ids": [
+      "daylight_2050_sovereign"
+    ],
+    "diversity_ok": true
+  },
+  "r2_blind_arena_dir": "runs/blind_arena_r2/",
+  "dataset_sha256": "3fb17f14db237dc3573240f8ab31d33407848c8aae061359cc3b955a9541fc28"
+}
