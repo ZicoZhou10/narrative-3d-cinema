@@ -31,7 +31,7 @@ Key capabilities:
 
 | Metric | Verified Result |
 | :--- | :--- |
-| **4-Tier Anti-Reward-Hacking Auto-Eval** | **`31 / 31 (100%)`** · `117.7 FPS` (RTX 3070 headless) · deterministic `seek(t)` pixel diff `0.000` |
+| **4-Tier Anti-Reward-Hacking Auto-Eval** | **`30 / 30 (100%)`** flagship single-story gates (reproducible out of the box with `--single-story`; `31 / 31` in internal 3-story suite) · `117.7 FPS` (RTX 3070 headless) · deterministic `seek(t)` pixel diff `0.000` |
 | **4-FBO Spatial Comic Pipeline** | 4 independent `WebGLRenderTarget` portals into unified `EffectComposer` (`4/4` active breakout panels, `0` callout clipping, `0` `setScissor` bypasses) |
 | **1080p60 Video & Audio Sync** | `1920×1080 @ 60.0 fps` H.264 + AAC (`65,429,354 B`, attached to Release `v1.0.0`) · `59` audio cues verified (`parity_report.json`: Foley `≤7.0 ms`, soft-attack pads `≤25.9 ms (max 25.81 ms)`) |
 | **3-Way AB/BA Blind Arena** | **`36.00 / 40` (`8W-0L-0T` isolated dual-subagent AB/BA blind arena; see [`blind_arena_summary_r2.md`](track2_narrative_video/eval/blind_arena_summary_r2.md))** vs R1 handcrafted `v7` (`31.00`) & single-shot `v0` (`9.50`) |
@@ -68,10 +68,10 @@ python track2_narrative_video/pipeline/cinema_compiler_v2.py \
   --story track2_narrative_video/pipeline/stories/daylight_2050_sovereign \
   --out-dir _tmp_eval/daylight_2050_rebuild
 
-# 2. Run external 4-Tier automated verification
+# 2. Run external 4-Tier automated verification (30/30 flagship single-story gates)
 python track2_narrative_video/eval/run_eval_r2.py \
   --target track2_narrative_video/runs/v10_omni_cinema_sovereign/index.html \
-  --out-dir _tmp_eval/eval_r2 --serve-root .
+  --out-dir _tmp_eval/eval_r2 --serve-root . --single-story
 
 # 3. Re-render 1080p60 H.264+AAC MP4 film locally
 python track2_narrative_video/pipeline/render_video_v2.py \

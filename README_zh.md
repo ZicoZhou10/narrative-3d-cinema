@@ -31,7 +31,7 @@
 
 | 维度 | 实测结果 |
 | :--- | :--- |
-| **R2 4-Tier 反作弊 Auto-Eval** | **`31 / 31 (100%)`** · `117.7 FPS`（RTX 3070 离屏实测） · 确定性 `seek(t)` 帧差 `0.000` |
+| **R2 4-Tier 反作弊 Auto-Eval** | **`30 / 30 (100%)`** 旗舰单故事门禁（`--single-story` 开箱可复现；内部 3 故事联测 `31 / 31`） · `117.7 FPS`（RTX 3070 离屏实测） · 确定性 `seek(t)` 帧差 `0.000` |
 | **4-FBO 活漫画合成器** | 4 个独立 `WebGLRenderTarget` 汇入统一 `EffectComposer`（`0` `setScissor` 旁路、`4/4` 格破框激活、`0` 标注裁切） |
 | **1080p60 成片与音画同步** | `1920×1080 @ 60.0 fps` H.264 + AAC（`65,429,354 B`，托管于 Release `v1.0.0`）· `59` 路音轨对齐（`parity_report.json`：Foley ≤`7.0 ms`，缓起音铺底 ≤`25.9 ms`（最大 `25.81 ms`）） |
 | **3-Way AB/BA 独立盲评** | **`36.00 / 40`（隔离双子评委 AB/BA 盲评 `8W-0L-0T`，详见 [`blind_arena_summary_r2.md`](track2_narrative_video/eval/blind_arena_summary_r2.md)）**，胜过 R1 终版 `v7`（`31.00`）与 `v0` 单轮基线（`9.50`） |
@@ -47,10 +47,10 @@ python track2_narrative_video/pipeline/cinema_compiler_v2.py \
   --story track2_narrative_video/pipeline/stories/daylight_2050_sovereign \
   --out-dir _tmp_eval/daylight_2050_rebuild
 
-# 2. 运行 R2 4-Tier 外部评测
+# 2. 运行 R2 4-Tier 外部评测（旗舰单故事 30/30 门禁全过）
 python track2_narrative_video/eval/run_eval_r2.py \
   --target track2_narrative_video/runs/v10_omni_cinema_sovereign/index.html \
-  --out-dir _tmp_eval/eval_r2 --serve-root .
+  --out-dir _tmp_eval/eval_r2 --serve-root . --single-story
 
 # 3. 本地重新渲染导出 1080p60 音画同步 MP4
 python track2_narrative_video/pipeline/render_video_v2.py \

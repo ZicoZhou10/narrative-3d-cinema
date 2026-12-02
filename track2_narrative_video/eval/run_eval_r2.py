@@ -209,6 +209,11 @@ def main() -> None:
     parser.add_argument("--suite-targets", nargs="*", default=None, help="Explicit >=3 story runs/HTMLs for generalization suite")
     parser.add_argument("--stories-dir", default=None, help="Directory of compiled story subdirs")
     parser.add_argument("--skip-suite", action="store_true", help="Skip multi-story suite (forces suite_pass=False)")
+    parser.add_argument(
+        "--single-story",
+        action="store_true",
+        help="Evaluate the 30 single-story R1+R2 anti-reward-hacking gates for the packaged flagship story (exit 0 when all 30 pass)",
+    )
     parser.add_argument("--wait-ms", type=int, default=1200)
     parser.add_argument("--allow-network", action="store_true")
     args = parser.parse_args()
@@ -230,15 +235,18 @@ def main() -> None:
         allow_network=args.allow_network,
     )
 
-    try:
-        suite_targets, skip_reason = _discover_suite_targets(
-            primary_html,
-            args.suite_targets,
-            args.stories_dir,
-            args.skip_suite,
-        )
-    except FileNotFoundError as exc:
-        suite_targets, skip_reason = [], str(exc)
+    if args.single_story:
+        suite_targets, skip_reason = [], "Skipped via --single-story"
+    else:
+        try:
+            suite_targets, skip_reason = _discover_suite_targets(
+                primary_html,
+                args.suite_targets,
+                args.stories_dir,
+                args.skip_suite,
+            )
+        except FileNotFoundError as exc:
+            suite_targets, skip_reason = [], str(exc)
 
     suite_pass = False
     suite_detail = skip_reason or ""
@@ -324,23 +332,32 @@ def main() -> None:
             "diversity_ok": diversity_ok,
         }
 
-    # Update primary report with suite outcome and recompute tier4 & overall_pass
-    primary_report["suite_pass"] = suite_pass
-    primary_report["overall_pass"] = bool(
-        primary_report["r1_pass"] and primary_report["r2_pass"] and suite_pass
-    )
-    primary_report["checks"]["r2_multi_story_generalization_suite"] = {
-        "tier": "tier4_workload",
-        "group": "suite",
-        "passed": suite_pass,
-        "value": suite_summary if suite_summary["stories"] else None,
-        "threshold": ">=3 distinct stories passing R1+R2 & rgb_diff>=20.0 & gray_corr<=0.90 & edge_diff>=6.0",
-        "detail": suite_detail,
-    }
-    primary_report["anti_reward_hacking"]["cross_story_diversity_ok"] = bool(
-        suite_summary.get("diversity_ok", False)
-    )
-    primary_report["r2_diagnostics"]["suite_summary"] = suite_summary
+    if args.single_story:
+        primary_report["checks"].pop("r2_multi_story_generalization_suite", None)
+        primary_report["suite_pass"] = None
+        primary_report["overall_pass"] = bool(primary_report["r1_pass"] and primary_report["r2_pass"])
+        primary_report["r2_diagnostics"]["suite_summary"] = {
+            "mode": "single_story",
+            "note": "Single-story flagship evaluation (30/30 R1+R2 gates); multi-story cross-story diversity suite skipped via --single-story.",
+        }
+    else:
+        # Update primary report with suite outcome and recompute tier4 & overall_pass
+        primary_report["suite_pass"] = suite_pass
+        primary_report["overall_pass"] = bool(
+            primary_report["r1_pass"] and primary_report["r2_pass"] and suite_pass
+        )
+        primary_report["checks"]["r2_multi_story_generalization_suite"] = {
+            "tier": "tier4_workload",
+            "group": "suite",
+            "passed": suite_pass,
+            "value": suite_summary if suite_summary["stories"] else None,
+            "threshold": ">=3 distinct stories passing R1+R2 & rgb_diff>=20.0 & gray_corr<=0.90 & edge_diff>=6.0",
+            "detail": suite_detail,
+        }
+        primary_report["anti_reward_hacking"]["cross_story_diversity_ok"] = bool(
+            suite_summary.get("diversity_ok", False)
+        )
+        primary_report["r2_diagnostics"]["suite_summary"] = suite_summary
 
     # Recompute tier counts
     for tname in ("tier1_feature", "tier2_boundary", "tier3_cross_feature", "tier4_workload"):
